@@ -1,6 +1,7 @@
 import {
   ArrowRight,
   Blocks,
+  ChartCandlestick,
   Cpu,
   Database,
   MonitorSmartphone,
@@ -35,12 +36,17 @@ interface DiagramLayer {
 const layers: DiagramLayer[] = [
   {
     title: 'Perpetual DEXs',
-    summary: 'Contract events from trading venues',
+    summary: 'Trade events and market data from trading venues',
     Icon: Blocks,
     items: [
       { name: 'Gains Network', detail: 'gTrade v6 to v10', Icon: GnsIcon },
       { name: 'GMX', detail: 'v1 and v2', Icon: GmxIcon },
       { name: 'Avantis', detail: 'v1 and v2', Icon: AvntIcon },
+      {
+        name: 'Hyperliquid',
+        detail: 'Candles, order book, and funding for paper trading',
+        Icon: (props: SVGProps) => <ChartCandlestick {...props} />,
+      },
     ],
   },
   {
@@ -50,6 +56,7 @@ const layers: DiagramLayer[] = [
     items: [
       { name: 'Copy trading', detail: 'Turns leader events into follower tasks' },
       { name: 'Analytics', detail: 'Indexes finalized trades into PnL and leaderboards' },
+      { name: 'Algo trading', detail: 'Dispatches backtests and paper sessions, reconciles prices' },
       { name: 'Scheduler', detail: 'Queues simulation tasks for the worker fleet' },
     ],
   },
@@ -118,7 +125,7 @@ export function PlatformSection() {
           <p className="section-description">
             Backend services index trade events from perpetual DEXs and store each trader’s
             position history. A NestJS API serves the web app and research agents, and a separate
-            worker fleet runs simulations in parallel.
+            worker fleet runs copy-trading simulations and algo backtests in parallel.
           </p>
         </div>
 
@@ -176,7 +183,10 @@ export function PlatformSection() {
                 <Cpu size={19} aria-hidden="true" />
               </span>
               <h3 id="architecture-fleet-title">Evaluator worker fleet</h3>
-              <p>Independent hosts that reach the platform only through the worker gateway</p>
+              <p>
+                Independent hosts that run simulations, backtests, paper sessions, and price
+                collection, and reach the platform only through the worker gateway
+              </p>
               <ul className="architecture-workers" role="list" aria-label="Example workers">
                 {exampleWorkers.map((worker) => (
                   <li key={worker}>
@@ -194,7 +204,9 @@ export function PlatformSection() {
             The copy-trading service follows leader events as blocks arrive. The analytics service
             builds trader history from finalized events and schedules simulation tasks. Workers
             replay those tasks against the follower and portfolio rules you set, and the web app
-            receives results and progress over GraphQL subscriptions.
+            receives results and progress over GraphQL subscriptions. The algo trading service
+            queues strategy backtests and Hyperliquid paper sessions for the same fleet, and
+            publishes one agreed candle series from the prices that workers collect.
           </p>
           <details className="research-details">
             <summary>How workers share the load</summary>

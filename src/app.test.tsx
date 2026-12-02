@@ -10,7 +10,7 @@ it('links to the platform architecture between the workflow and research', () =>
   const main = screen.getByRole('main');
   const workflow = within(main).getByRole('region', { name: /from trader history/i });
   const platform = within(main).getByRole('region', { name: /from on-chain trades/i });
-  const research = within(main).getByRole('region', { name: /how strategies hold up/i });
+  const research = within(main).getByRole('region', { name: /validate a strategy/i });
 
   expect(workflow.nextElementSibling).toBe(platform);
   expect(platform.nextElementSibling).toBe(research);
@@ -40,4 +40,8 @@ it('links to the platform architecture between the workflow and research', () =>
   const summary = within(platform).getByText('How workers share the load');
   expect(summary).toBeVisible();
   expect(summary.closest('details')).toBeInTheDocument();
+
+  const steps = within(research).getByRole('list', { name: 'Study steps' });
+  expect(within(steps).getAllByRole('listitem')).toHaveLength(5);
+  expect(within(research).getByText(/sends no orders/i)).toBeVisible();
 });
