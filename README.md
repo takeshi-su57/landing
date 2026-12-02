@@ -32,9 +32,7 @@ docker run --rm -p 8080:8080 luckyplans/landing:latest
 Set `VITE_APP_URL` and `VITE_DOCS_URL` with Docker build arguments to bake
 different destinations into the static bundle.
 
-The GitHub workflow publishes `ghcr.io/takeshi-su57/landing:sha-<commit>` from
-`main`. It builds with the production app and docs URLs. After the workflow
-passes, set `landing.image.tag` in
+For production, build with the production app and docs URLs and publish the
+image to `ghcr.io/takeshi-su57/landing`. Set `landing.image.tag` in
 `infrastructure/helm/luckyplans/values.prod.yaml` in the LuckyPlans monorepo to
-the new SHA tag. ArgoCD deploys that pinned image. The existing GHCR package
-needs write access for this repository's GitHub Actions workflow.
+the published tag. ArgoCD deploys that pinned image.
