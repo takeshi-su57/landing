@@ -24,6 +24,19 @@ it('links to the platform architecture between the workflow and research', () =>
     );
   }
 
+  const layers = within(platform).getByRole('list', { name: 'System layers' });
+  expect(
+    within(layers)
+      .getAllByRole('heading', { level: 3 })
+      .map((heading) => heading.textContent),
+  ).toEqual(['Perpetual DEXs', 'Backend services', 'API', 'Clients']);
+
+  const dataLayer = within(platform).getByRole('group', { name: 'Data layer' });
+  for (const store of ['Postgres', 'Redis', 'ClickHouse']) {
+    expect(within(dataLayer).getByText(store)).toBeInTheDocument();
+  }
+  expect(within(platform).getByRole('group', { name: 'Evaluator worker fleet' })).toBeVisible();
+
   const summary = within(platform).getByText('How workers share the load');
   expect(summary).toBeVisible();
   expect(summary.closest('details')).toBeInTheDocument();

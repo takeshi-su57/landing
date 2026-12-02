@@ -599,23 +599,32 @@
   margin-top: 0;
 }
 
-.architecture-flow {
+.architecture-diagram {
   --stage-gap: clamp(1.9rem, 3.5vw, 2.75rem);
   --connector: #89a992;
-  --window-height: 2.6rem;
 
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: center;
   gap: var(--stage-gap);
   margin-block: clamp(1.5rem, 4vw, 2.35rem);
-  padding: 3.15rem clamp(1rem, 3vw, 2rem) 1.55rem;
+  padding: clamp(1rem, 3vw, 2rem);
   border: 1px solid var(--line);
   border-radius: 0.85rem;
   background: var(--tint);
 }
 
-.architecture-stage {
+.architecture-layers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--stage-gap);
+}
+
+.architecture-foundation {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--stage-gap);
+}
+
+.architecture-layer {
   position: relative;
   min-width: 0;
   padding: clamp(0.7rem, 1.4vw, 1rem);
@@ -624,12 +633,12 @@
   background: #fff;
 }
 
-.architecture-stage h3 {
+.architecture-layer h3 {
   margin-top: 0.7rem;
   font-size: 1rem;
 }
 
-.architecture-stage p {
+.architecture-layer > p {
   margin-top: 0.3rem;
   color: var(--muted);
   font-size: 0.85rem;
@@ -644,32 +653,105 @@
   transform: translate(-50%, -50%);
 }
 
-.architecture-workers {
-  position: relative;
-}
-
-.architecture-workers h3 {
-  position: absolute;
-  inset-inline: 0;
-  inset-block-end: calc(100% + 0.55rem);
-  color: var(--green-deep);
-  font-size: 0.83rem;
-  text-align: center;
-}
-
-.architecture-windows {
-  position: relative;
+.architecture-items {
   display: grid;
-  grid-auto-rows: var(--window-height);
   gap: 0.45rem;
+  margin-top: 0.85rem;
 }
 
-.architecture-windows li {
-  position: relative;
+.architecture-items li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #cbdcd0;
+  border-radius: 0.5rem;
+  background: #fdfefa;
+}
+
+.architecture-items svg {
+  flex: none;
+  margin-top: 0.1rem;
+}
+
+.architecture-items span {
+  display: grid;
+  min-width: 0;
+}
+
+.architecture-items strong {
+  color: var(--green-deep);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.architecture-items small {
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.architecture-chains-label {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.architecture-chains {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+}
+
+.architecture-chains li {
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border: 1px solid #cbdcd0;
+  border-radius: 999px;
+  background: #fdfefa;
+}
+
+.architecture-foundation .architecture-items {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Vertical connectors: data layer to the services column, fleet to the API column. */
+.architecture-data::before,
+.architecture-fleet::before {
+  position: absolute;
+  inset-block-end: 100%;
+  height: var(--stage-gap);
+  border-inline-start: 1px dashed var(--connector);
+  content: '';
+}
+
+.architecture-data::before {
+  inset-inline-start: calc(75% + var(--stage-gap) / 4);
+}
+
+.architecture-fleet::before {
+  inset-inline-start: calc(25% - var(--stage-gap) / 4);
+}
+
+.architecture-workers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+}
+
+.architecture-workers li {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  min-height: 2.6rem;
   border: 1px solid #cbdcd0;
   border-radius: 0.5rem;
   background: #fdfefa;
@@ -678,47 +760,8 @@
   font-weight: 650;
 }
 
-.architecture-windows svg {
+.architecture-workers svg {
   flex: none;
-}
-
-.architecture-windows::before,
-.architecture-windows::after {
-  position: absolute;
-  inset-block: calc(var(--window-height) / 2);
-  width: 1px;
-  background: var(--connector);
-  content: '';
-}
-
-.architecture-windows::before {
-  inset-inline-start: calc(var(--stage-gap) / -2);
-}
-
-.architecture-windows::after {
-  inset-inline-end: calc(var(--stage-gap) / -2);
-}
-
-.architecture-scheduler::after,
-.architecture-windows li::before,
-.architecture-windows li::after,
-.architecture-replay::before {
-  position: absolute;
-  inset-block-start: 50%;
-  width: calc(var(--stage-gap) / 2);
-  height: 1px;
-  background: var(--connector);
-  content: '';
-}
-
-.architecture-scheduler::after,
-.architecture-windows li::after {
-  inset-inline-start: 100%;
-}
-
-.architecture-windows li::before,
-.architecture-replay::before {
-  inset-inline-end: 100%;
 }
 
 .research {
@@ -938,6 +981,20 @@
   .workflow-grid {
     gap: 0.7rem;
   }
+
+  .architecture-layers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .architecture-foundation .architecture-items {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .architecture-arrow,
+  .architecture-data::before,
+  .architecture-fleet::before {
+    display: none;
+  }
 }
 
 @media (max-width: 47rem) {
@@ -982,51 +1039,27 @@
     padding: 1.15rem;
   }
 
-  .architecture-flow {
+  .architecture-layers,
+  .architecture-foundation,
+  .architecture-foundation .architecture-items {
     grid-template-columns: minmax(0, 1fr);
-    padding: 1rem;
   }
 
   .architecture-arrow {
+    display: block;
     inset-block-start: calc(100% + var(--stage-gap) / 2);
     inset-inline-start: 50%;
     transform: translate(-50%, -50%) rotate(90deg);
   }
 
-  .architecture-workers h3 {
-    position: static;
-    margin-bottom: 0.5rem;
-  }
-
-  .architecture-windows {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .architecture-windows li {
-    gap: 0.28rem;
-    font-size: 0.78rem;
-  }
-
-  .architecture-windows::before,
-  .architecture-windows::after,
-  .architecture-windows li::before,
-  .architecture-windows li::after {
+  .architecture-data::before,
+  .architecture-fleet::before {
     content: none;
   }
 
-  .architecture-scheduler::after,
-  .architecture-replay::before {
-    inset-inline: 50% auto;
-    width: 1px;
-    height: calc(var(--stage-gap) - 0.45rem);
-  }
-
-  .architecture-scheduler::after {
-    inset-block-start: 100%;
-  }
-
-  .architecture-replay::before {
-    inset-block: auto 100%;
+  .architecture-workers li {
+    gap: 0.28rem;
+    font-size: 0.78rem;
   }
 }
 
