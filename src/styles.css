@@ -19,13 +19,17 @@
 
 @layer base {
   :root {
-    --ink: #17271f;
+    --ink: #122e25;
     --muted: #506057;
-    --green: #146447;
-    --green-deep: #104d37;
+    --green: #087a50;
+    --green-deep: #065f3f;
     --line: #dbe5da;
     --tint: #edf5ed;
     --paper: #f8faf6;
+    --mint: #34d399;
+    --amber: #f59b24;
+    --night: #101b17;
+    --night-ink: #f2faf5;
 
     color: var(--ink);
     background: var(--paper);
@@ -41,7 +45,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #23825e;
+    outline: 2px solid var(--green);
     outline-offset: 4px;
   }
 
@@ -107,7 +111,8 @@
 
 .brand img {
   flex: none;
-  object-fit: contain;
+  width: auto;
+  height: 2.5rem;
 }
 
 .nav-sections,
@@ -203,7 +208,7 @@
   width: 0.42rem;
   height: 0.42rem;
   border-radius: 50%;
-  background: #258657;
+  background: var(--amber);
 }
 
 .hero h1 {
@@ -439,7 +444,7 @@
 }
 
 .chart-legend .legend-follower::before {
-  background: #08734f;
+  background: var(--green);
 }
 
 .section {
@@ -937,10 +942,10 @@
 
 .site-footer {
   background:
-    linear-gradient(90deg, #10251d 40%, #10251da8),
-    linear-gradient(0deg, #10251d, transparent),
-    #10251d url('/research-hero.webp') right 43% / min(100%, 58rem) auto no-repeat;
-  color: #f5faf4;
+    linear-gradient(90deg, #101b17 40%, #101b17a8),
+    linear-gradient(0deg, #101b17, transparent),
+    #101b17 url('/research-hero.webp') right 43% / min(100%, 58rem) auto no-repeat;
+  color: var(--night-ink);
 }
 
 .footer-cta,
@@ -958,8 +963,8 @@
 
 .site-footer::before {
   display: block;
-  height: 2px;
-  background: #87b297;
+  height: 3px;
+  background: linear-gradient(90deg, var(--mint) 0 78%, var(--amber) 78%);
   content: '';
 }
 
@@ -974,22 +979,22 @@
 }
 
 .footer-cta .button-primary {
-  background: #b9ebca;
-  color: #133326;
+  background: var(--mint);
+  color: var(--night);
 }
 
 .footer-cta .button-primary:hover {
-  background: #ddf5e3;
+  background: #6ee7b7;
 }
 
 .site-footer :focus-visible {
-  outline-color: #b9ebca;
+  outline-color: var(--mint);
 }
 
 .footer-content {
   min-height: 5rem;
   padding-block: 1rem;
-  border-top: 1px solid #355749;
+  border-top: 1px solid #2a4038;
 }
 
 .site-footer nav {
@@ -997,7 +1002,7 @@
 }
 
 .site-footer nav a:hover {
-  color: #f5faf4;
+  color: var(--night-ink);
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }

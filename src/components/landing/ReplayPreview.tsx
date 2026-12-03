@@ -15,7 +15,7 @@ const series = [
     ],
   },
   {
-    color: '#08734f',
+    color: '#087a50',
     values: [
       0, 52, 23, 79, 64, 113, 102, 21, 49, 14, 109, 77, 176, 155, 202, 160, 185, 230, 202, 284, 263,
       313, 284, 341, 311, 401, 350, 377, 353, 380,
@@ -51,8 +51,8 @@ function EquityChart() {
         area.lineTo(1, chartZero);
         area.closePath();
         const gradient = context.createLinearGradient(0, 0, 0, chartZero);
-        gradient.addColorStop(0, '#3aaf7450');
-        gradient.addColorStop(1, '#3aaf7400');
+        gradient.addColorStop(0, '#34d39950');
+        gradient.addColorStop(1, '#34d39900');
         context.fillStyle = gradient;
         context.fill(area);
       }
