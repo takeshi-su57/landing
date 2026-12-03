@@ -1,6 +1,6 @@
-# LuckyPlans landing page
+# LuckyPlan landing page
 
-The public LuckyPlans site is a standalone React and Vite app.
+The public LuckyPlan site is a standalone React and Vite app.
 
 ## Local development
 

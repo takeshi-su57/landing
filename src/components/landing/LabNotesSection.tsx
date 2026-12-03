@@ -75,7 +75,7 @@ export function LabNotesSection() {
             </li>
           </ul>
           <p className="study-note">
-            Paper trading only. LuckyPlans sends no orders and holds no venue credentials. Live
+            Paper trading only. LuckyPlan sends no orders and holds no venue credentials. Live
             execution is still in design.
           </p>
         </figure>

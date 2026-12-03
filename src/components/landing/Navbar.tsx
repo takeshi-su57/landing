@@ -8,9 +8,8 @@ export function Navbar() {
         Skip to content
       </a>
       <nav className="shell nav" aria-label="Main navigation">
-        <a className="brand" href="#top">
-          <img src="/brand.png" alt="" width="32" height="32" />
-          LuckyPlans
+        <a className="brand" href="#top" aria-label="LuckyPlan home">
+          <img src="/brand/logo-horizontal.svg" alt="" width="125" height="40" />
         </a>
         <div className="nav-sections">
           <a href="#workflow">Workflow</a>
