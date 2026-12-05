@@ -1,10 +1,16 @@
-import { ArrowRight, ChartNoAxesCombined, ScanSearch, SlidersHorizontal } from 'lucide-react';
+import {
+  ArrowRight,
+  ChartNoAxesCombined,
+  ScanSearch,
+  SlidersHorizontal,
+  Workflow,
+} from 'lucide-react';
 import { docsUrl } from '../../config/public-site-urls';
 
 const steps = [
   {
     title: 'Find traders',
-    body: 'Filter by venue, activity, and trading history. Use a historical cutoff to rank traders on the information available at the time.',
+    body: 'Filter by venue, activity and history. A selection cutoff ranks traders only on what was known at the time.',
     Icon: ScanSearch,
     previewTitle: 'Selection criteria',
     previewRows: [
@@ -15,7 +21,7 @@ const steps = [
   },
   {
     title: 'Replay the trades',
-    body: 'Mirror the leader or take the opposite side. Review trade-level PnL and fees in the follower ledger to see what drove the result.',
+    body: 'Mirror the leader or take the opposite side. The follower ledger shows the PnL and fees of every trade.',
     Icon: ChartNoAxesCombined,
     previewTitle: 'Follower ledger',
     previewRows: [
@@ -26,7 +32,7 @@ const steps = [
   },
   {
     title: 'Test portfolio limits',
-    body: 'Replay trades as one account with a starting bankroll and exposure limits. See which entries are rejected and how realized drawdown changes.',
+    body: 'Replay as one account with a bankroll and exposure limits. See which entries are rejected and how drawdown changes.',
     Icon: SlidersHorizontal,
     previewTitle: 'Portfolio replay',
     previewRows: [
@@ -35,56 +41,75 @@ const steps = [
       ['Rejected entries', '8'],
     ],
   },
+  {
+    title: 'Sweep and compare',
+    body: 'Run one research across many selection rules and periods, then compare the arms side by side on the same trades.',
+    Icon: Workflow,
+    previewTitle: 'Research',
+    previewRows: [
+      ['Selection policies', '4 arms'],
+      ['Periods', '2025 Q1, Q2'],
+      ['Best arm', 'Ranked by net PnL'],
+    ],
+  },
 ];
 
 export function ProofSection() {
   return (
-    <section id="workflow" className="section shell" aria-labelledby="workflow-title">
-      <div className="section-intro">
-        <p className="eyebrow">Copy-trading workflow</p>
-        <h2 id="workflow-title">From trader history to portfolio risk.</h2>
-        <p className="section-description">
-          See how a trader’s historical positions translate into follower results under your rules.
-        </p>
-      </div>
-      <ol className="workflow-grid" role="list">
-        {steps.map(({ title, body, Icon, previewTitle, previewRows }, index) => (
-          <li className="workflow-card" key={title}>
-            <div className="workflow-step">
-              <span className="step-icon">
-                <Icon size={19} aria-hidden="true" />
-              </span>
-              <span className="step-number" aria-hidden="true">
-                Step {index + 1}
-              </span>
-            </div>
-            <h3>{title}</h3>
-            <p>{body}</p>
-            <figure className="step-preview">
-              <figcaption>
-                <span>{previewTitle}</span>
-                <span className="step-example">Example</span>
-              </figcaption>
-              <dl>
-                {previewRows.map(([label, value]) => (
-                  <div key={label}>
-                    <dt>{label}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </figure>
-          </li>
-        ))}
-      </ol>
-      <div className="workflow-note">
-        <p>
-          In the portfolio replay, an optional collateral cap limits realized losses. Modeling
-          liquidation while a trade is open requires a historical price path.
-        </p>
-        <a className="text-link" href={`${docsUrl.replace(/\/$/, '')}/guides/create-simulation`}>
-          Read the simulation guide <ArrowRight size={16} aria-hidden="true" />
-        </a>
+    <section id="workflow" className="section workflow" aria-labelledby="workflow-title">
+      <div className="shell">
+        <div className="section-intro" data-reveal>
+          <p className="eyebrow">Copy-trading workflow</p>
+          <h2 id="workflow-title">From trader history to portfolio risk.</h2>
+          <p className="section-description">
+            Four stages turn a trader’s past positions into follower results under your rules.
+            Nothing is assumed: each number links back to the trades behind it.
+          </p>
+        </div>
+        <ol className="stage-grid" role="list" aria-label="Workflow stages">
+          {steps.map(({ title, body, Icon, previewTitle, previewRows }, index) => (
+            <li
+              className="stage-card"
+              key={title}
+              data-reveal
+              style={{ ['--delay' as string]: `${index * 90}ms` }}
+            >
+              <div className="stage-head">
+                <span className="icon-tile">
+                  <Icon size={18} aria-hidden="true" />
+                </span>
+                <span className="stage-number" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+              </div>
+              <h3>{title}</h3>
+              <p>{body}</p>
+              <figure className="mini-table">
+                <figcaption>
+                  <span>{previewTitle}</span>
+                  <span className="mini-label">Example</span>
+                </figcaption>
+                <dl>
+                  {previewRows.map(([label, value]) => (
+                    <div key={label}>
+                      <dt>{label}</dt>
+                      <dd>{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </figure>
+            </li>
+          ))}
+        </ol>
+        <div className="section-note" data-reveal>
+          <p>
+            Replays model liquidation from historical price paths, so a position that would have
+            been closed by the exchange is closed in the simulation too.
+          </p>
+          <a className="text-link" href={`${docsUrl.replace(/\/$/, '')}/guides/create-simulation`}>
+            Read the simulation guide <ArrowRight size={16} aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </section>
   );
