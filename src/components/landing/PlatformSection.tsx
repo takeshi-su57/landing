@@ -1,4 +1,5 @@
 import {
+  Activity,
   ArrowRight,
   Blocks,
   ChartCandlestick,
@@ -6,7 +7,9 @@ import {
   Database,
   MonitorSmartphone,
   Network,
+  Orbit,
   Server,
+  Sun,
   type LucideIcon,
 } from 'lucide-react';
 import type { ComponentType } from 'react';
@@ -33,50 +36,55 @@ interface DiagramLayer {
   items: DiagramItem[];
 }
 
+const lucide = (Icon: LucideIcon) => (props: SVGProps) => <Icon {...props} />;
+
 const layers: DiagramLayer[] = [
   {
-    title: 'Perpetual DEXs',
-    summary: 'Trade events and market data from trading venues',
+    title: 'Sources',
+    summary: 'Trade events and market data from venues and exchanges',
     Icon: Blocks,
     items: [
       { name: 'Gains Network', detail: 'gTrade v6 to v10', Icon: GnsIcon },
       { name: 'GMX', detail: 'v1 and v2', Icon: GmxIcon },
       { name: 'Avantis', detail: 'v1 and v2', Icon: AvntIcon },
+      { name: 'Jupiter Perps', detail: 'Daily fill ingest', Icon: lucide(Orbit) },
       {
         name: 'Hyperliquid',
-        detail: 'Candles, order book, and funding for paper trading',
-        Icon: (props: SVGProps) => <ChartCandlestick {...props} />,
+        detail: 'Candles, order book, funding',
+        Icon: lucide(ChartCandlestick),
       },
+      { name: 'Binance', detail: 'One-second spot archive', Icon: lucide(Sun) },
     ],
   },
   {
-    title: 'Backend services',
-    summary: 'One NestJS codebase, run as separate services',
+    title: 'Server roles',
+    summary: 'One NestJS codebase, run as separate roles',
     Icon: Server,
     items: [
-      { name: 'Copy trading', detail: 'Turns leader events into follower tasks' },
-      { name: 'Analytics', detail: 'Indexes finalized trades into PnL and leaderboards' },
-      { name: 'Algo trading', detail: 'Dispatches backtests and paper sessions, reconciles prices' },
-      { name: 'Scheduler', detail: 'Queues simulation tasks for the worker fleet' },
+      { name: 'Copy trading', detail: 'Scans contracts and routes leader actions' },
+      { name: 'Analytics', detail: 'Leaderboards, PnL snapshots, simulation dispatch' },
+      { name: 'Algo trading', detail: 'Backtests, searches, paper sessions, price reconcile' },
     ],
   },
   {
     title: 'API',
-    summary: 'NestJS gateway for every client',
+    summary: 'The single front door for people, agents and nodes',
     Icon: Network,
     items: [
-      { name: 'GraphQL', detail: 'Queries, mutations, and live subscriptions' },
-      { name: 'MCP', detail: 'Scoped research tools for agents' },
-      { name: 'Worker gateway', detail: 'Signed task, input, and result exchange' },
+      { name: 'GraphQL', detail: 'Queries, mutations, live subscriptions' },
+      { name: 'MCP', detail: 'Permission-checked research tools' },
+      { name: 'Node gateway', detail: 'Signed task exchange and gRPC sessions' },
+      { name: 'Notifications', detail: 'Telegram cards and webhooks' },
     ],
   },
   {
     title: 'Clients',
-    summary: 'Where you plan, simulate, and review',
+    summary: 'Where research is planned, run and reviewed',
     Icon: MonitorSmartphone,
     items: [
       { name: 'Web app', detail: 'Next.js with wallet sign-in' },
-      { name: 'Research agents', detail: 'Any MCP client with an issued token' },
+      { name: 'AI agents', detail: 'Claude, Codex or any MCP client' },
+      { name: 'Research agent', detail: 'Unattended, supervised sessions' },
     ],
   },
 ];
@@ -90,19 +98,20 @@ const chains: { name: string; Icon: ComponentType<SVGProps> }[] = [
 ];
 
 const stores: DiagramItem[] = [
-  { name: 'Postgres', detail: 'Plans, trade history, simulations, and results' },
+  { name: 'Postgres', detail: 'Plans, trade history, runs and results' },
   { name: 'Redis', detail: 'Service messaging and dispatch queues' },
-  { name: 'ClickHouse', detail: 'Nervous System event log' },
+  { name: 'ClickHouse', detail: 'Nervous system events and traces' },
+  { name: 'Archive', detail: 'Verified Parquet market data' },
 ];
 
-const exampleWorkers = ['Worker A', 'Worker B', 'Worker C'];
+const lanes = ['Simulations', 'Backtests', 'Paper sessions', 'Data ingest'];
 
 function ItemList({ items }: { items: DiagramItem[] }) {
   return (
     <ul className="architecture-items" role="list">
       {items.map(({ name, detail, Icon }) => (
         <li key={name}>
-          {Icon ? <Icon size={18} aria-hidden="true" /> : null}
+          {Icon ? <Icon size={17} aria-hidden="true" /> : <span className="item-dot" />}
           <span>
             <strong>{name}</strong>
             <small>{detail}</small>
@@ -117,45 +126,56 @@ export function PlatformSection() {
   return (
     <section id="platform" className="platform section" aria-labelledby="platform-title">
       <div className="shell">
-        <div className="platform-intro">
+        <div className="platform-intro" data-reveal>
           <div>
             <p className="eyebrow">Platform architecture</p>
             <h2 id="platform-title">From on-chain trades to your research.</h2>
           </div>
           <p className="section-description">
-            Backend services index trade events from perpetual DEXs and store each trader’s
-            position history. A NestJS API serves the web app and research agents, and a separate
-            worker fleet runs copy-trading simulations and algo backtests in parallel.
+            Server roles index trade events and market data into one store. A single API serves
+            the web app, AI agents and the node fleet, where independent machines run simulations,
+            backtests and data ingest in parallel.
           </p>
         </div>
 
-        <div className="architecture-diagram">
+        <div className="architecture-diagram" data-reveal>
           <ol className="architecture-layers" role="list" aria-label="System layers">
             {layers.map(({ title, summary, Icon, items }, index) => (
-              <li className="architecture-layer" key={title}>
-                <span className="step-icon">
-                  <Icon size={19} aria-hidden="true" />
-                </span>
+              <li
+                className="architecture-layer"
+                key={title}
+                style={{ ['--layer' as string]: index }}
+              >
+                <div className="layer-head">
+                  <span className="icon-tile">
+                    <Icon size={17} aria-hidden="true" />
+                  </span>
+                  <span className="layer-index" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                </div>
                 <h3>{title}</h3>
                 <p>{summary}</p>
                 <ItemList items={items} />
                 {index === 0 ? (
-                  <p className="architecture-chains-label" aria-hidden="true">
-                    Indexed chains
-                  </p>
-                ) : null}
-                {index === 0 ? (
-                  <ul className="architecture-chains" role="list" aria-label="Indexed chains">
-                    {chains.map(({ name, Icon: ChainIcon }) => (
-                      <li key={name} title={name}>
-                        <ChainIcon size={16} aria-hidden="true" />
-                        <span className="sr-only">{name}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <>
+                    <p className="architecture-chains-label" aria-hidden="true">
+                      Indexed chains
+                    </p>
+                    <ul className="architecture-chains" role="list" aria-label="Indexed chains">
+                      {chains.map(({ name, Icon: ChainIcon }) => (
+                        <li key={name} title={name}>
+                          <ChainIcon size={16} aria-hidden="true" />
+                          <span className="sr-only">{name}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
                 ) : null}
                 {index < layers.length - 1 ? (
-                  <ArrowRight className="architecture-arrow" size={17} aria-hidden="true" />
+                  <span className="architecture-arrow" aria-hidden="true">
+                    <ArrowRight size={14} />
+                  </span>
                 ) : null}
               </li>
             ))}
@@ -167,11 +187,13 @@ export function PlatformSection() {
               role="group"
               aria-labelledby="architecture-data-title"
             >
-              <span className="step-icon">
-                <Database size={19} aria-hidden="true" />
-              </span>
+              <div className="layer-head">
+                <span className="icon-tile">
+                  <Database size={17} aria-hidden="true" />
+                </span>
+              </div>
               <h3 id="architecture-data-title">Data layer</h3>
-              <p>Shared by the backend services and the API</p>
+              <p>Shared by the server roles and the API. Nodes never connect to it.</p>
               <ItemList items={stores} />
             </div>
             <div
@@ -179,43 +201,56 @@ export function PlatformSection() {
               role="group"
               aria-labelledby="architecture-fleet-title"
             >
-              <span className="step-icon">
-                <Cpu size={19} aria-hidden="true" />
-              </span>
-              <h3 id="architecture-fleet-title">Evaluator worker fleet</h3>
+              <div className="layer-head">
+                <span className="icon-tile">
+                  <Cpu size={17} aria-hidden="true" />
+                </span>
+                <span className="chip chip-brand">Go controls · TypeScript calculates</span>
+              </div>
+              <h3 id="architecture-fleet-title">Node fleet</h3>
               <p>
-                Independent hosts that run simulations, backtests, paper sessions, and price
-                collection, and reach the platform only through the worker gateway
+                Independent machines that reach the platform only through the gateway. A Go host
+                supervises each node’s TypeScript engine and keeps a live session open, so new work
+                starts in a fraction of a second.
               </p>
-              <ul className="architecture-workers" role="list" aria-label="Example workers">
-                {exampleWorkers.map((worker) => (
-                  <li key={worker}>
-                    <Cpu size={16} aria-hidden="true" />
-                    {worker}
+              <ul className="architecture-lanes" role="list" aria-label="Work lanes">
+                {lanes.map((lane) => (
+                  <li key={lane}>
+                    <span className="lane-pulse" aria-hidden="true" />
+                    {lane}
                   </li>
                 ))}
               </ul>
             </div>
           </div>
+
+          <div className="architecture-observe">
+            <Activity size={16} aria-hidden="true" />
+            <p>
+              <strong>Nervous system.</strong> Every role and node emits structured events to one
+              log, so issues, traces and alerts cover the whole platform.
+            </p>
+          </div>
         </div>
 
-        <div className="platform-notes">
+        <div className="platform-notes" data-reveal>
           <p className="section-description">
-            The copy-trading service follows leader events as blocks arrive. The analytics service
-            builds trader history from finalized events and schedules simulation tasks. Workers
-            replay those tasks against the follower and portfolio rules you set, and the web app
-            receives results and progress over GraphQL subscriptions. The algo trading service
-            queues strategy backtests and Hyperliquid paper sessions for the same fleet, and
-            publishes one agreed candle series from the prices that workers collect.
+            The copy-trading role follows leader events as blocks arrive. Analytics builds trader
+            history from finalized events and schedules simulation tasks, which nodes replay
+            against your follower and portfolio rules. Results and progress reach the web app over
+            GraphQL subscriptions. The algo-trading role queues backtests, parameter searches and
+            paper sessions for the same fleet, and publishes one agreed candle series from the
+            prices nodes collect.
           </p>
-          <details className="research-details">
-            <summary>How workers share the load</summary>
+          <details className="disclosure">
+            <summary>How nodes share the load</summary>
             <p>
-              Each worker has its own signing key and starts work after an admin approves it. It
-              never connects to the database or queues. It polls the gateway, claims a task on a
-              short lease, and renews it with heartbeats. A worker claims a task only when it has
-              cached history for that venue and date range, plus free capacity. If its heartbeats
-              stop, the lease expires and the task returns to the queue for another worker.
+              Each node has its own signing key and starts work after an admin approves it. It
+              claims a task on a short lease only when it advertises the capability, holds the
+              cached history for that venue and date range, and has free capacity. Heartbeats renew
+              the lease; if they stop, the task returns to the queue for another node. Pausing,
+              draining and configuration changes reach a node through its live session, without
+              waiting for the next poll.
             </p>
           </details>
         </div>
