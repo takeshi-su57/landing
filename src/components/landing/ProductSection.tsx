@@ -1,10 +1,14 @@
 import {
+  Activity,
+  BookOpen,
   Bot,
   ChartColumn,
   Check,
+  Cpu,
   Database,
   Flag,
   GitBranch,
+  HardDrive,
   Layers,
   Search,
   ShieldCheck,
@@ -36,14 +40,14 @@ interface Area {
 const areas: Area[] = [
   {
     id: 'copy',
-    tab: 'Copy trading',
+    tab: 'Copy Trading',
     Icon: Trophy,
     title: 'Pick a trader with the evidence in front of you.',
     body: 'Leaderboards rank traders on what was known at a cutoff date, so a ranking never leans on the future. Replays show what following them would have done to your account, trade by trade.',
     points: [
       'Mirror a trader or take the opposite side',
       'One-account portfolio replay with bankroll and exposure limits',
-      'Research sweeps compare many selection rules in one run',
+      'Share a leaderboard or simulation through an expiring read-only link',
     ],
     modules: [
       { label: 'Leaderboards', Icon: Trophy },
@@ -56,13 +60,13 @@ const areas: Area[] = [
         ['Selection rule', 'Directional PnL, top 20'],
         ['Simulations', '12 completed'],
         ['Best follower net PnL', '+$1,240', 'positive'],
-        ['Rejected entries', '31'],
+        ['Shared with', 'Read-only link, 7 days'],
       ],
     },
   },
   {
     id: 'algo',
-    tab: 'Algo trading',
+    tab: 'Algo Trading',
     Icon: GitBranch,
     title: 'Build a strategy. Prove it on data it has never seen.',
     body: 'Strategies are versioned compositions of signals, filters, exits and sizing. Backtests run on frozen datasets, parameter searches explore the training window, and a study validates the winner once on unseen dates.',
@@ -90,19 +94,48 @@ const areas: Area[] = [
     },
   },
   {
+    id: 'infra',
+    tab: 'Infra',
+    Icon: Cpu,
+    title: 'The machinery underneath, in plain view.',
+    body: 'Market data, the node fleet, storage and the knowledge store each have their own page. Everything is collected once, checked, and kept as files that every chart, replay and backtest reads.',
+    points: [
+      'Binance spot candles at one-second resolution, checked against provider checksums',
+      'Finished runs move to a file archive and reopen on demand',
+      'A searchable knowledge store of every study, note and verdict',
+    ],
+    modules: [
+      { label: 'Market data', Icon: Database },
+      { label: 'Nodes', Icon: Cpu },
+      { label: 'Storage', Icon: HardDrive },
+      { label: 'Knowledge', Icon: BookOpen },
+      { label: 'Nervous system', Icon: Activity },
+    ],
+    visual: {
+      caption: 'BTC/USDT · 1s',
+      rows: [
+        ['Coverage', '2022-01 → today'],
+        ['Checksums verified', 'All months', 'positive'],
+        ['Format', 'Parquet'],
+        ['Finished runs', 'Archived as files'],
+      ],
+    },
+  },
+  {
     id: 'agents',
-    tab: 'AI agents',
+    tab: 'Research agent',
     Icon: Bot,
     title: 'Let an agent do the legwork, inside guardrails you set.',
     body: 'Connect Claude, Codex or any MCP client as a researcher. Agents design and run studies through the same permissions as a person, and anything that touches someone else’s work waits for your approval.',
     points: [
       'Scoped tokens tied to an account and its role',
-      'Approvals queue and a full audit of every agent action',
-      'Unattended research sessions you can watch and steer',
+      'You set the highest model and effort each agent may use',
+      'Every verdict passes an automatic audit before a study closes',
     ],
     modules: [
       { label: 'Research agent', Icon: Terminal },
       { label: 'MCP access', Icon: ShieldCheck },
+      { label: 'Knowledge', Icon: BookOpen },
     ],
     visual: {
       caption: 'Agent activity',
@@ -111,31 +144,6 @@ const areas: Area[] = [
         ['Runs started today', '6'],
         ['Waiting on approval', '1'],
         ['Live trading tools', 'None', 'positive'],
-      ],
-    },
-  },
-  {
-    id: 'data',
-    tab: 'Market data',
-    Icon: Database,
-    title: 'One verified copy of every price stream.',
-    body: 'Chain events, Jupiter Perps fills and exchange candles are collected by the node fleet, checked against the provider’s checksums and stored once. Charts, research and backtests all read the same files.',
-    points: [
-      'Binance spot candles at one-second resolution',
-      'Coverage view with one-click gap filling',
-      'Freeze any range as an immutable backtest dataset',
-    ],
-    modules: [
-      { label: 'Market data', Icon: Database },
-      { label: 'Contracts', Icon: Workflow },
-    ],
-    visual: {
-      caption: 'BTC/USDT · 1s',
-      rows: [
-        ['Coverage', '2022-01 → today'],
-        ['Checksums verified', 'All months', 'positive'],
-        ['Format', 'Parquet'],
-        ['Published datasets', 'Immutable'],
       ],
     },
   },
@@ -169,10 +177,11 @@ export function ProductSection() {
       <div className="shell">
         <div className="section-intro" data-reveal>
           <p className="eyebrow">The product</p>
-          <h2 id="product-title">Four workspaces. One way of proving an idea.</h2>
+          <h2 id="product-title">Three products. One way of proving an idea.</h2>
           <p className="section-description">
-            The same sidebar you see in the app: copy trading, algo trading, AI agents and the data
-            they run on. Each one stores the evidence behind every result.
+            The same product rail you see in the app: Copy Trading, Algo Trading, the Infra they run
+            on, and a research agent that works across all three. Each one stores the evidence
+            behind every result.
           </p>
         </div>
 

@@ -1,4 +1,14 @@
-import { Bell, Bot, Check, Lock, ShieldCheck, Terminal, type LucideIcon } from 'lucide-react';
+import {
+  Bell,
+  BookOpen,
+  Bot,
+  Check,
+  ClipboardCheck,
+  Lock,
+  ShieldCheck,
+  Terminal,
+  type LucideIcon,
+} from 'lucide-react';
 import { useInView } from './motion';
 
 const pillars: { title: string; body: string; Icon: LucideIcon }[] = [
@@ -18,20 +28,34 @@ const pillars: { title: string; body: string; Icon: LucideIcon }[] = [
     Icon: Lock,
   },
   {
+    title: 'Knowledge that compounds',
+    body: 'Every study, note and verdict lands in a searchable knowledge store. Agents read what earlier rounds learned before they plan the next one, and may write notes of their own.',
+    Icon: BookOpen,
+  },
+  {
+    title: 'Verdicts that are checked',
+    body: 'Before a study closes, an automatic audit checks that the plan came before the results and the evidence holds. A changed verdict waits for a person to approve it.',
+    Icon: ClipboardCheck,
+  },
+  {
     title: 'Research that runs on its own',
-    body: 'Start an unattended research session with Claude or Codex, watch it in the app, steer it, and get progress in Telegram.',
+    body: 'Start an unattended session with Claude or Codex, cap the model and effort it may use, watch and steer it in the app, and get progress in Telegram.',
     Icon: Bell,
   },
 ];
 
 const transcript: { kind: 'call' | 'result' | 'note'; text: string }[] = [
+  { kind: 'call', text: 'search_knowledge  "reverse copy R² filter"' },
+  { kind: 'result', text: '3 earlier studies · 1 open lead' },
   { kind: 'call', text: 'get_selection_preflight  period=2025-Q1 venue=gains' },
   { kind: 'result', text: '214 eligible traders · node caches ready' },
-  { kind: 'call', text: 'estimate_research_runtime  arms=4 simulations=16' },
-  { kind: 'result', text: '≈ 38 min on the current fleet' },
   { kind: 'call', text: 'create_research  "Reverse copy, R² filter sweep"' },
   { kind: 'result', text: 'research queued · 16 simulations dispatched' },
-  { kind: 'note', text: 'archive_research #31 → waiting for owner approval' },
+  {
+    kind: 'call',
+    text: 'write_knowledge_note  "R² sweep: plan and thresholds"',
+  },
+  { kind: 'note', text: 'propose_study_verdict → waiting for owner approval' },
 ];
 
 export function AgentsSection() {
@@ -46,9 +70,9 @@ export function AgentsSection() {
             <p className="eyebrow eyebrow-mint">AI agents</p>
             <h2 id="agents-title">Your research team never sleeps.</h2>
             <p className="section-description">
-              Connect any Model Context Protocol client as a researcher. Agents check data
-              coverage, estimate runtime, launch researches and read the results, with the same
-              guardrails as a person on your team.
+              Connect any Model Context Protocol client as a researcher. Agents look up what earlier
+              studies found, check data coverage, launch researches and record what they learned,
+              with the same guardrails as a person on your team.
             </p>
             <details className="disclosure disclosure-dark">
               <summary>Connection details</summary>
@@ -96,7 +120,11 @@ export function AgentsSection() {
                   <span>{text}</span>
                 </li>
               ))}
-              <li className="terminal-line terminal-cursor" aria-hidden="true">
+              <li
+                className="terminal-line terminal-cursor"
+                aria-hidden="true"
+                style={{ ['--line' as string]: transcript.length }}
+              >
                 <span className="cursor" />
               </li>
             </ol>

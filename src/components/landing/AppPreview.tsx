@@ -1,48 +1,31 @@
 import {
-  Activity,
-  ChartColumn,
+  Bot,
   ChevronRight,
   Cpu,
-  Database,
-  Flag,
   GitBranch,
+  House,
   Layers,
-  Search,
-  Terminal,
-  TrendingUp,
   Trophy,
+  UserRound,
+  Workflow,
   type LucideIcon,
 } from 'lucide-react';
 
-const sidebar: { area: string; items: { label: string; Icon: LucideIcon; active?: boolean }[] }[] =
-  [
-    {
-      area: 'Copy Trading',
-      items: [
-        { label: 'Leaderboards', Icon: Trophy },
-        { label: 'Simulations', Icon: Layers, active: true },
-      ],
-    },
-    {
-      area: 'Algo Trading',
-      items: [
-        { label: 'Strategies', Icon: GitBranch },
-        { label: 'Backtests', Icon: ChartColumn },
-        { label: 'Search', Icon: Search },
-        { label: 'Studies', Icon: Flag },
-        { label: 'Paper Trading', Icon: TrendingUp },
-      ],
-    },
-    { area: 'Data', items: [{ label: 'Market data', Icon: Database }] },
-    { area: 'AI Agents', items: [{ label: 'Research agent', Icon: Terminal }] },
-    {
-      area: 'System',
-      items: [
-        { label: 'Nodes', Icon: Cpu },
-        { label: 'Nervous system', Icon: Activity },
-      ],
-    },
-  ];
+/* The app shell since the product split: a dark rail picks the product,
+   a page column lists that product's pages. */
+const rail: { label: string; Icon: LucideIcon; active?: boolean }[] = [
+  { label: 'Home', Icon: House },
+  { label: 'Copy Trading', Icon: Trophy, active: true },
+  { label: 'Algo Trading', Icon: GitBranch },
+  { label: 'Infra', Icon: Cpu },
+  { label: 'Research agent', Icon: Bot },
+];
+
+const pages: { label: string; Icon: LucideIcon; active?: boolean }[] = [
+  { label: 'Leaderboards', Icon: Trophy },
+  { label: 'Simulations', Icon: Layers, active: true },
+  { label: 'Researches', Icon: Workflow },
+];
 
 const metrics = [
   { label: 'Follower net PnL', value: '+$380', tone: 'positive' },
@@ -133,28 +116,37 @@ export function AppPreview() {
   return (
     <figure className="app-preview hero-enter" aria-labelledby="preview-title">
       <div className="app-window">
+        <div className="app-rail" aria-hidden="true">
+          <img src="/brand/logo-white.svg" alt="" width="28" height="28" />
+          <ul role="list">
+            {rail.map(({ label, Icon, active }) => (
+              <li key={label} className={active ? 'is-active' : undefined}>
+                <Icon size={15} />
+                <span>{label.split(' ')[0]}</span>
+              </li>
+            ))}
+          </ul>
+          <span className="app-rail-account">
+            <UserRound size={14} />
+          </span>
+        </div>
         <div className="app-sidebar" aria-hidden="true">
-          <img src="/brand/logo-horizontal.svg" alt="" width="100" height="32" />
-          {sidebar.map(({ area, items }) => (
-            <div key={area}>
-              <p className="app-sidebar-area">{area}</p>
-              <ul role="list">
-                {items.map(({ label, Icon, active }) => (
-                  <li key={label} className={active ? 'is-active' : undefined}>
-                    <Icon size={14} />
-                    {label}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <p className="app-sidebar-product">Copy Trading</p>
+          <ul role="list">
+            {pages.map(({ label, Icon, active }) => (
+              <li key={label} className={active ? 'is-active' : undefined}>
+                <Icon size={14} />
+                {label}
+              </li>
+            ))}
+          </ul>
         </div>
         <div className="app-main">
           <div className="app-topbar">
             <p className="app-breadcrumb">
-              <span>Simulations</span>
+              <span>Copy Trading</span>
               <ChevronRight size={13} aria-hidden="true" />
-              <span>Trader replay</span>
+              <span>Simulations</span>
             </p>
             <span className="chip">Illustrative data</span>
           </div>
