@@ -13,13 +13,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import type { ComponentType } from 'react';
-import {
-  ArbitrumIcon,
-  BaseIcon,
-  EthereumIcon,
-  MegaEthIcon,
-  PolygonIcon,
-} from '../icons/chains';
+import { ArbitrumIcon, BaseIcon, EthereumIcon, MegaEthIcon, PolygonIcon } from '../icons/chains';
 import { AvntIcon, GmxIcon, GnsIcon } from '../icons/protocols';
 import type { SVGProps } from '../icons/types';
 
@@ -47,7 +41,11 @@ const layers: DiagramLayer[] = [
       { name: 'Gains Network', detail: 'gTrade v6 to v10', Icon: GnsIcon },
       { name: 'GMX', detail: 'v1 and v2', Icon: GmxIcon },
       { name: 'Avantis', detail: 'v1 and v2', Icon: AvntIcon },
-      { name: 'Jupiter Perps', detail: 'Daily fill ingest', Icon: lucide(Orbit) },
+      {
+        name: 'Jupiter Perps',
+        detail: 'Daily fill ingest',
+        Icon: lucide(Orbit),
+      },
       {
         name: 'Hyperliquid',
         detail: 'Candles, order book, funding',
@@ -61,9 +59,18 @@ const layers: DiagramLayer[] = [
     summary: 'One NestJS codebase, run as separate roles',
     Icon: Server,
     items: [
-      { name: 'Copy trading', detail: 'Scans contracts and routes leader actions' },
-      { name: 'Analytics', detail: 'Leaderboards, PnL snapshots, simulation dispatch' },
-      { name: 'Algo trading', detail: 'Backtests, searches, paper sessions, price reconcile' },
+      {
+        name: 'Copy trading',
+        detail: 'Scans contracts and routes leader actions',
+      },
+      {
+        name: 'Analytics',
+        detail: 'Leaderboards, PnL snapshots, simulation dispatch',
+      },
+      {
+        name: 'Algo trading',
+        detail: 'Backtests, searches, paper sessions, price reconcile',
+      },
     ],
   },
   {
@@ -73,7 +80,10 @@ const layers: DiagramLayer[] = [
     items: [
       { name: 'GraphQL', detail: 'Queries, mutations, live subscriptions' },
       { name: 'MCP', detail: 'Permission-checked research tools' },
-      { name: 'Node gateway', detail: 'Signed task exchange and gRPC sessions' },
+      {
+        name: 'Node gateway',
+        detail: 'Signed task exchange and gRPC sessions',
+      },
       { name: 'Notifications', detail: 'Telegram cards and webhooks' },
     ],
   },
@@ -82,7 +92,7 @@ const layers: DiagramLayer[] = [
     summary: 'Where research is planned, run and reviewed',
     Icon: MonitorSmartphone,
     items: [
-      { name: 'Web app', detail: 'Next.js with wallet sign-in' },
+      { name: 'Web app', detail: 'Three products on one rail, wallet sign-in' },
       { name: 'AI agents', detail: 'Claude, Codex or any MCP client' },
       { name: 'Research agent', detail: 'Unattended, supervised sessions' },
     ],
@@ -98,10 +108,16 @@ const chains: { name: string; Icon: ComponentType<SVGProps> }[] = [
 ];
 
 const stores: DiagramItem[] = [
-  { name: 'Postgres', detail: 'Plans, trade history, runs and results' },
+  {
+    name: 'Postgres',
+    detail: 'Trade history, live runs and the knowledge store',
+  },
   { name: 'Redis', detail: 'Service messaging and dispatch queues' },
   { name: 'ClickHouse', detail: 'Nervous system events and traces' },
-  { name: 'Archive', detail: 'Verified Parquet market data' },
+  {
+    name: 'Archive',
+    detail: 'Verified market data and finished runs, as files',
+  },
 ];
 
 const lanes = ['Simulations', 'Backtests', 'Paper sessions', 'Data ingest'];
@@ -132,8 +148,8 @@ export function PlatformSection() {
             <h2 id="platform-title">From on-chain trades to your research.</h2>
           </div>
           <p className="section-description">
-            Server roles index trade events and market data into one store. A single API serves
-            the web app, AI agents and the node fleet, where independent machines run simulations,
+            Server roles index trade events and market data into one store. A single API serves the
+            web app, AI agents and the node fleet, where independent machines run simulations,
             backtests and data ingest in parallel.
           </p>
         </div>
@@ -228,7 +244,8 @@ export function PlatformSection() {
             <Activity size={16} aria-hidden="true" />
             <p>
               <strong>Nervous system.</strong> Every role and node emits structured events to one
-              log, so issues, traces and alerts cover the whole platform.
+              log, so issues, traces and alerts cover the whole platform. Services restart on their
+              own after a crash, and an alert fires if one stays down or the log itself goes dark.
             </p>
           </div>
         </div>
@@ -236,23 +253,34 @@ export function PlatformSection() {
         <div className="platform-notes" data-reveal>
           <p className="section-description">
             The copy-trading role follows leader events as blocks arrive. Analytics builds trader
-            history from finalized events and schedules simulation tasks, which nodes replay
-            against your follower and portfolio rules. Results and progress reach the web app over
-            GraphQL subscriptions. The algo-trading role queues backtests, parameter searches and
-            paper sessions for the same fleet, and publishes one agreed candle series from the
-            prices nodes collect.
+            history from finalized events and schedules simulation tasks, which nodes replay against
+            your follower and portfolio rules. Results and progress reach the web app over GraphQL
+            subscriptions. The algo-trading role queues backtests, parameter searches and paper
+            sessions for the same fleet, and publishes one agreed candle series from the prices
+            nodes collect. Finished runs leave the database for a shared file archive and reopen
+            from it when someone looks at them again.
           </p>
-          <details className="disclosure">
-            <summary>How nodes share the load</summary>
-            <p>
-              Each node has its own signing key and starts work after an admin approves it. It
-              claims a task on a short lease only when it advertises the capability, holds the
-              cached history for that venue and date range, and has free capacity. Heartbeats renew
-              the lease; if they stop, the task returns to the queue for another node. Pausing,
-              draining and configuration changes reach a node through its live session, without
-              waiting for the next poll.
-            </p>
-          </details>
+          <div className="platform-disclosures">
+            <details className="disclosure">
+              <summary>How nodes share the load</summary>
+              <p>
+                Each node has its own signing key and starts work after an admin approves it. It
+                claims a task on a short lease only when it advertises the capability, holds the
+                cached history for that venue and date range, and has free capacity. Heartbeats
+                renew the lease; if they stop, the task returns to the queue for another node.
+                Pausing, draining and configuration changes reach a node through its live session,
+                without waiting for the next poll.
+              </p>
+            </details>
+            <details className="disclosure">
+              <summary>How the codebase stays legible</summary>
+              <p>
+                The code is mapped into 13 domains, each with a dependency budget. Automated checks
+                fail a change that crosses a boundary it should not, and every change ships with a
+                plain-words note on how the running system is different.
+              </p>
+            </details>
+          </div>
         </div>
       </div>
     </section>

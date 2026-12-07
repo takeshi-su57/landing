@@ -6,7 +6,7 @@ it('orders the sections and links every one from both navigations', () => {
   render(<App />);
 
   const main = screen.getByRole('main');
-  const product = within(main).getByRole('region', { name: /four workspaces/i });
+  const product = within(main).getByRole('region', { name: /three products/i });
   const workflow = within(main).getByRole('region', { name: /from trader history/i });
   const research = within(main).getByRole('region', { name: /validate a strategy/i });
   const agents = within(main).getByRole('region', { name: /research team never sleeps/i });
@@ -50,6 +50,9 @@ it('switches product areas with the tabs and the arrow keys', () => {
   expect(screen.getByRole('tabpanel')).toHaveTextContent(/never seen/i);
 
   fireEvent.keyDown(algo, { key: 'ArrowRight' });
+  expect(screen.getByRole('tabpanel')).toHaveTextContent(/machinery underneath/i);
+
+  fireEvent.keyDown(algo, { key: 'End' });
   expect(screen.getByRole('tabpanel')).toHaveTextContent(/guardrails/i);
 
   fireEvent.keyDown(algo, { key: 'Home' });

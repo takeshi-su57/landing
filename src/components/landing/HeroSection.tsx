@@ -50,15 +50,15 @@ export function HeroSection() {
         <div className="hero-copy">
           <p className="hero-badge hero-enter">
             <span className="status-dot" aria-hidden="true" />
-            Copy trading, algo strategies and AI research in one workspace
+            Evidence before capital · Copy Trading, Algo Trading and Infra
           </p>
           <h1 id="hero-title" className="hero-enter">
             Test every trade <span>before you copy it.</span>
           </h1>
           <p className="hero-description hero-enter">
             Find traders on decentralized perpetual exchanges, replay their history under your own
-            rules, and validate strategies on dates they have never seen. Work in the app, or hand
-            the research to an AI agent.
+            rules, and validate strategies on dates they have never seen. Three products share one
+            evidence trail, and a research agent can do the legwork for you.
           </p>
           <div className="actions hero-enter">
             <a className="button button-primary button-large" href={appUrl}>
