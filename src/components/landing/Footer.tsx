@@ -33,7 +33,6 @@ export function Footer() {
               </a>
             ))}
             <a href={docsUrl}>Docs</a>
-            <a href="https://github.com/takeshi-su57/luckyplans">GitHub</a>
           </nav>
         </div>
         <p className="footer-legal">
