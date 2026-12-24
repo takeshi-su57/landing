@@ -2,6 +2,7 @@ import { AgentsSection } from './components/landing/AgentsSection';
 import { Footer } from './components/landing/Footer';
 import { HeroSection } from './components/landing/HeroSection';
 import { LabNotesSection } from './components/landing/LabNotesSection';
+import { LiveSection } from './components/landing/LiveSection';
 import { useScrollReveal } from './components/landing/motion';
 import { Navbar } from './components/landing/Navbar';
 import { PlatformSection } from './components/landing/PlatformSection';
@@ -13,12 +14,13 @@ export function App() {
   useScrollReveal();
 
   return (
-    <div id="top">
+    <div id="top" className="backdrop">
       <Navbar />
       <main id="main-content" tabIndex={-1}>
         <HeroSection />
         <ProductSection />
         <ProofSection />
+        <LiveSection />
         <LabNotesSection />
         <StatsSection />
         <AgentsSection />

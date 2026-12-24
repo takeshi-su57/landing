@@ -6,13 +6,14 @@ it('orders the sections and links every one from both navigations', () => {
   render(<App />);
 
   const main = screen.getByRole('main');
-  const product = within(main).getByRole('region', { name: /three products/i });
-  const workflow = within(main).getByRole('region', { name: /from trader history/i });
-  const research = within(main).getByRole('region', { name: /validate a strategy/i });
+  const product = within(main).getByRole('region', { name: /four products/i });
+  const workflow = within(main).getByRole('region', { name: /from a trader’s history/i });
+  const live = within(main).getByRole('region', { name: /fire is earned on paper/i });
+  const research = within(main).getByRole('region', { name: /backtest a strategy/i });
   const agents = within(main).getByRole('region', { name: /research team never sleeps/i });
   const platform = within(main).getByRole('region', { name: /from on-chain trades/i });
 
-  const order = [product, workflow, research, agents, platform];
+  const order = [product, workflow, live, research, agents, platform];
   for (let index = 1; index < order.length; index += 1) {
     expect(
       order[index - 1].compareDocumentPosition(order[index]) & Node.DOCUMENT_POSITION_FOLLOWING,
@@ -22,6 +23,7 @@ it('orders the sections and links every one from both navigations', () => {
   const targets: Record<string, HTMLElement> = {
     Product: product,
     'Copy trading': workflow,
+    'Live capital': live,
     'Algo trading': research,
     'AI agents': agents,
     Platform: platform,
@@ -47,7 +49,7 @@ it('switches product areas with the tabs and the arrow keys', () => {
 
   fireEvent.click(algo);
   expect(algo).toHaveAttribute('aria-selected', 'true');
-  expect(screen.getByRole('tabpanel')).toHaveTextContent(/never seen/i);
+  expect(screen.getByRole('tabpanel')).toHaveTextContent(/frozen data/i);
 
   fireEvent.keyDown(algo, { key: 'ArrowRight' });
   expect(screen.getByRole('tabpanel')).toHaveTextContent(/machinery underneath/i);
@@ -63,6 +65,15 @@ it('describes the current architecture', () => {
   render(<App />);
   const platform = screen.getByRole('region', { name: /from on-chain trades/i });
 
+  const chains = within(platform).getByRole('list', { name: 'Indexed chains' });
+  expect(within(chains).getAllByRole('listitem').map((item) => item.textContent)).toEqual([
+    'Arbitrum',
+    'Base',
+    'Polygon',
+    'Avalanche',
+    'Solana',
+  ]);
+
   const layers = within(platform).getByRole('list', { name: 'System layers' });
   expect(
     within(layers)
@@ -71,7 +82,7 @@ it('describes the current architecture', () => {
   ).toEqual(['Sources', 'Server roles', 'API', 'Clients']);
 
   const dataLayer = within(platform).getByRole('group', { name: 'Data layer' });
-  for (const store of ['Postgres', 'Redis', 'ClickHouse', 'Archive']) {
+  for (const store of ['Postgres', 'Redis', 'ClickHouse', 'Files']) {
     expect(within(dataLayer).getByText(store)).toBeInTheDocument();
   }
   const fleet = within(platform).getByRole('group', { name: 'Node fleet' });
@@ -83,13 +94,13 @@ it('describes the current architecture', () => {
 
 it('keeps the research and agent safety statements', () => {
   render(<App />);
-  const research = screen.getByRole('region', { name: /validate a strategy/i });
+  const research = screen.getByRole('region', { name: /backtest a strategy/i });
   const steps = within(research).getByRole('list', { name: 'Study steps' });
-  expect(within(steps).getAllByRole('listitem')).toHaveLength(5);
+  expect(within(steps).getAllByRole('listitem')).toHaveLength(3);
   expect(within(research).getByText(/send no orders/i)).toBeVisible();
 
   const agents = screen.getByRole('region', { name: /research team never sleeps/i });
-  expect(within(agents).getByText(/no tool at all/i)).toBeVisible();
+  expect(within(agents).getByText(/no tool can trade live/i)).toBeVisible();
   expect(within(agents).getByText('https://v0.api.luckyplans.xyz/mcp')).toBeInTheDocument();
 });
 
@@ -103,4 +114,46 @@ it('opens and closes the mobile menu', () => {
     'aria-expanded',
     'false',
   );
+});
+
+it('turns the preview from ice to fire only on the live stage', () => {
+  render(<App />);
+  const strip = screen.getByRole('group', { name: /one setup, three stages/i });
+  const [simulation, paper, live] = within(strip).getAllByRole('button');
+  const preview = strip.closest('figure') as HTMLElement;
+  const appWindow = preview.querySelector('.app-window') as HTMLElement;
+
+  expect(simulation).toHaveAttribute('aria-pressed', 'true');
+  expect(appWindow).not.toHaveClass('fire');
+  expect(within(preview).getByText('Completed')).toBeVisible();
+
+  fireEvent.click(paper);
+  expect(appWindow).not.toHaveClass('fire');
+  expect(within(preview).getByText('Paper')).toBeVisible();
+  expect(within(preview).getByText('Max loss used')).toBeVisible();
+
+  fireEvent.click(live);
+  expect(live).toHaveAttribute('aria-pressed', 'true');
+  expect(appWindow).toHaveClass('fire');
+  expect(within(preview).getByText('Live capital')).toBeVisible();
+  expect(within(preview).getByText('Money at work')).toBeVisible();
+});
+
+it('says that live capital is gated and off by default', () => {
+  render(<App />);
+  const live = screen.getByRole('region', { name: /fire is earned on paper/i });
+  expect(live).toHaveClass('fire');
+
+  const stages = within(live).getByRole('list', { name: 'The three stages' });
+  expect(
+    within(stages)
+      .getAllByRole('listitem')
+      .map((item) => item.querySelector('strong')?.textContent),
+  ).toEqual(['Simulation', 'Paper run', 'Live']);
+
+  const guards = within(live).getByRole('list', { name: 'How live capital is guarded' });
+  expect(within(guards).getAllByRole('listitem')).toHaveLength(6);
+  expect(within(guards).getByText(/off by default/i)).toBeVisible();
+  expect(within(live).getByText(/does not show that a strategy\s+makes money/i)).toBeVisible();
+  expect(screen.getByText(/can lose all the money/i)).toBeVisible();
 });

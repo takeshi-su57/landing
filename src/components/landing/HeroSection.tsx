@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, ChartCandlestick, Orbit, Sun } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, ChartCandlestick, Orbit, Sun, Waypoints } from 'lucide-react';
 import type { ComponentType } from 'react';
 import { appUrl } from '../../config/public-site-urls';
 import { AvntIcon, GmxIcon, GnsIcon } from '../icons/protocols';
@@ -11,12 +11,17 @@ const sources: { name: string; detail: string; Icon: ComponentType<SVGProps> }[]
   { name: 'Avantis', detail: 'v1 and v2', Icon: AvntIcon },
   {
     name: 'Jupiter Perps',
-    detail: 'Daily ingest',
+    detail: 'On Solana',
     Icon: (props: SVGProps) => <Orbit {...props} />,
   },
   {
+    name: 'GMTrade',
+    detail: 'GMX v2 on Solana',
+    Icon: (props: SVGProps) => <Waypoints {...props} />,
+  },
+  {
     name: 'Hyperliquid',
-    detail: 'Paper trading',
+    detail: 'Leaders and paper fills',
     Icon: (props: SVGProps) => <ChartCandlestick {...props} />,
   },
   {
@@ -45,20 +50,21 @@ function SourceList({ hidden = false }: { hidden?: boolean }) {
 export function HeroSection() {
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <div className="hero-glow" aria-hidden="true" />
+      <div className="scene scene-shards" aria-hidden="true" />
       <div className="shell hero-inner">
         <div className="hero-copy">
           <p className="hero-badge hero-enter">
             <span className="status-dot" aria-hidden="true" />
-            Evidence before capital · Copy Trading, Algo Trading and Infra
+            Evidence before capital · research is ice, live capital is fire
           </p>
           <h1 id="hero-title" className="hero-enter">
-            Test every trade <span>before you copy it.</span>
+            <span className="ice-text">Prove it on ice.</span>{' '}
+            <span className="fire-text">Then let it trade.</span>
           </h1>
           <p className="hero-description hero-enter">
-            Find traders on decentralized perpetual exchanges, replay their history under your own
-            rules, and validate strategies on dates they have never seen. Three products share one
-            evidence trail, and a research agent can do the legwork for you.
+            Find traders on perpetual exchanges, replay their history as one account under your own
+            rules, then run the same setup on paper against live prices. Real money is the last
+            step, and only a setup that held up on paper can take it.
           </p>
           <div className="actions hero-enter">
             <a className="button button-primary button-large" href={appUrl}>

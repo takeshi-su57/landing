@@ -10,8 +10,8 @@ export function Footer() {
         <div className="footer-cta" data-reveal>
           <div>
             <p className="eyebrow eyebrow-mint">Start with one trader</p>
-            <h2>Run your own replay.</h2>
-            <p>Pick a trader, a date range and a rule you want to test. The evidence does the rest.</p>
+            <h2>Start on ice.</h2>
+            <p>Pick a trader, a date range and a rule you want to test. Nothing can be lost in research, and the evidence decides what comes next.</p>
           </div>
           <div className="actions">
             <a className="button button-mint button-large" href={appUrl}>
@@ -36,8 +36,10 @@ export function Footer() {
           </nav>
         </div>
         <p className="footer-legal">
-          LuckyPlan is research and simulation software. Results are historical or simulated, are
-          not investment advice, and do not predict future returns.
+          LuckyPlan is research, simulation and paper-trading software. Its real-money copy engine
+          stays off until the owner of a deployment turns it on. Results are historical, simulated
+          or on paper, are not investment advice, and do not predict future returns. Trading
+          perpetual futures can lose all the money in an account.
         </p>
       </div>
     </footer>

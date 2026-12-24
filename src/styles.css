@@ -21,49 +21,112 @@
   font-display: swap;
 }
 
+/* Titles and large figures, as in the app. SIL OFL 1.1: public/fonts/SpaceGrotesk-OFL.txt. */
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('/fonts/space-grotesk.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+
 @theme inline {
   --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-display: 'Space Grotesk', 'Geist', ui-sans-serif, system-ui, sans-serif;
 }
 
 /*
- * Design tokens mirror the main app (fe/styles/hero.ts): zinc neutrals, the
- * Velocity brand green (#087A50, #34D399 on dark), amber as the second accent,
- * 6/8/12 px radii, borders for hierarchy and shadows only to lift.
+ * Ice and fire (fe/docs/design-system.md). The tokens mirror the app's
+ * styles/theme.css: green-tinted neutrals, the Velocity brand green, ember
+ * for live capital, crimson for loss.
+ *
+ * Ice is research: a frosted canvas, glass panels with solid data wells, ice
+ * shards and icicles. Fire is live capital: `.fire` replaces the token values
+ * (charcoal surfaces, smoked glass, ember accent) and nothing else, so every
+ * rule written with the tokens is already a fire rule. Never write a
+ * fire-only layout. Profit and loss keep their colours in both worlds.
  */
 @layer base {
   :root {
-    --bg: #f7f7f8;
+    --bg: #f3f9f6;
     --surface: #ffffff;
-    --surface-2: #fafafa;
-    --surface-3: #f4f4f5;
-    --ink: #18181b;
-    --ink-2: #27272a;
-    --muted: #52525b;
-    --subtle: #71717a;
-    --line: #e4e4e7;
-    --line-strong: #d4d4d8;
+    --surface-2: #f6f8f5;
+    --surface-3: #eef2ee;
+    --ink: #122e25;
+    --ink-2: #232e28;
+    --muted: #4c5a51;
+    --subtle: #647268;
+    --line: #dfe6df;
+    --line-strong: #c8d2c9;
+    --shade: 18 46 37;
     --brand: #087a50;
+    --brand-ink: #ffffff;
     --brand-500: #0f9966;
     --brand-700: #066341;
     --brand-50: #ecfdf5;
     --brand-100: #d1fae5;
     --brand-200: #a7f3d0;
     --mint: #34d399;
-    --amber: #f59b24;
+    --gain: #087a50;
+    --gain-50: #ecfdf5;
+    --gain-200: #a7f3d0;
+    --gain-700: #066341;
+    --loss: #c81e4a;
+    --loss-50: #fff1f3;
+    --live: #c2410c;
+    --live-50: #fff4ea;
+    --live-200: #ffcfa6;
+    --live-700: #9a3412;
+    --info: #1d4ed8;
+    --info-50: #eff6ff;
+    --info-200: #bfdbfe;
+    --amber: #d97706;
+    --amber-50: #fffbeb;
     --danger: #dc2626;
+    --rail: #0d2a20;
+    --rail-hover: #1a3b2e;
+    --rail-line: #2a4a3c;
+    --rail-muted: #bccbc1;
+    --rail-accent: #34d399;
     --night: #0c1411;
     --night-2: #111c18;
     --night-line: #22332c;
     --night-ink: #f2faf5;
     --night-muted: #a8bab0;
+    --molten: linear-gradient(100deg, #ffd166, #ff9f1c 45%, #ff6a00);
+    --molten-ink: #2a0c00;
+    --molten-glow: 0 0 0 1px rgb(255 120 0 / 0.5), 0 10px 28px -8px rgb(255 90 0 / 0.48);
+
+    /* Canvas backdrop: white light and a trace of mint, the line-art tile in brand green. */
+    --backdrop-glow-1: #ffffff;
+    --backdrop-glow-2: #dcefe6;
+    --backdrop-glow-3: #d7ede2;
+    --backdrop-glow-4: #ffffff;
+    --backdrop-ink: #087a50;
+    --backdrop-ink-opacity: 0.085;
+
+    /* Glass: a slab of frosted ice, lit from above, cold inside the lower edge. */
+    --glass-fill: 62%;
+    --glass-edge: rgb(255 255 255 / 0.98);
+    --glass-highlight: inset 0 2px 0 rgb(255 255 255 / 1);
+    --glass-depth: inset 0 -12px 26px rgb(120 200 166 / 0.17);
+    --glass-sheen:
+      radial-gradient(circle at 0 0, rgb(255 255 255 / 0.95), transparent 38%),
+      radial-gradient(circle at 100% 100%, rgb(255 255 255 / 0.7), transparent 34%),
+      linear-gradient(135deg, rgb(255 255 255 / 0.5), transparent 48%, rgb(205 240 224 / 0.42));
+    --glass-ring: 0 0 0 1px rgb(18 46 37 / 0.05);
+    --glass-drop: 0 26px 50px -28px rgb(14 90 62 / 0.36);
+    --button-sheen: linear-gradient(160deg, rgb(255 255 255 / 0.2), transparent 55%, rgb(0 0 0 / 0.14));
+    --button-glow: 0 10px 20px -10px rgb(8 122 80 / 0.75);
+
     --radius-sm: 0.375rem;
     --radius-md: 0.5rem;
     --radius-lg: 0.75rem;
     --radius-xl: 1rem;
-    --shadow-sm: 0 1px 2px rgb(24 24 27 / 0.05);
-    --shadow-md: 0 4px 14px rgb(24 24 27 / 0.08), 0 1px 2px rgb(24 24 27 / 0.04);
-    --shadow-lg: 0 16px 40px rgb(24 24 27 / 0.14), 0 2px 6px rgb(24 24 27 / 0.06);
+    --shadow-sm: 0 1px 2px rgb(var(--shade) / 0.05);
+    --shadow-md: 0 10px 24px -8px rgb(var(--shade) / 0.14), 0 2px 6px -2px rgb(var(--shade) / 0.06);
+    --shadow-lg: 0 28px 56px -16px rgb(var(--shade) / 0.24), 0 6px 14px -6px rgb(var(--shade) / 0.08);
     --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
     color: var(--ink);
@@ -75,9 +138,77 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Fire: live capital. Token values only. */
+  .fire {
+    color-scheme: dark;
+
+    --bg: #120705;
+    --surface: #170905;
+    --surface-2: #1c0d07;
+    --surface-3: #25120a;
+    --ink: #fff1e0;
+    --ink-2: #f3dccb;
+    --muted: #d9b9a2;
+    --subtle: #c4a08a;
+    --line: #3a1d10;
+    --line-strong: #522c1a;
+    --shade: 0 0 0;
+    --brand: #ff9f1c;
+    --brand-ink: #2a0c00;
+    --brand-500: #f08a1a;
+    --brand-700: #ffb347;
+    --brand-50: #2b1307;
+    --brand-100: #3a1908;
+    --brand-200: #53240a;
+    --gain: #5eeaae;
+    --gain-50: #0c1d12;
+    --gain-200: #14402c;
+    --gain-700: #8ff0c4;
+    --loss: #ff8fa8;
+    --loss-50: #2f0f11;
+    --live: #ff9f1c;
+    --live-50: #33160a;
+    --live-200: #6b3110;
+    --live-700: #ffb347;
+    --info: #9cc0ff;
+    --info-50: #1b1a2a;
+    --info-200: #2c3357;
+    --amber: #ffd166;
+    --amber-50: #2e1c08;
+    --rail: #0d0503;
+    --rail-hover: #25120a;
+    --rail-line: #3a1d10;
+    --rail-muted: #d9b9a2;
+    --rail-accent: #ffb347;
+
+    --backdrop-glow-1: #1a0905;
+    --backdrop-glow-2: rgb(160 30 0 / 0.24);
+    --backdrop-glow-3: rgb(214 40 0 / 0.28);
+    --backdrop-glow-4: rgb(255 170 40 / 0.2);
+    --backdrop-ink: #ff9f1c;
+    --backdrop-ink-opacity: 0.09;
+
+    /* Smoked glass with an ember edge and a glow from below. */
+    --glass-fill: 84%;
+    --glass-edge: rgb(255 150 60 / 0.38);
+    --glass-highlight: inset 0 1px 0 rgb(255 210 150 / 0.3);
+    --glass-depth: inset 0 -16px 34px rgb(255 80 0 / 0.09);
+    --glass-sheen: radial-gradient(circle at 100% 100%, rgb(255 90 0 / 0.13), transparent 45%);
+    --glass-ring: 0 0 0 1px rgb(0 0 0 / 0.45);
+    --glass-drop: 0 26px 64px -22px rgb(255 84 0 / 0.3);
+    --button-sheen: linear-gradient(100deg, rgb(255 226 154 / 0.55), transparent 50%, rgb(255 80 0 / 0.5));
+    --button-glow: 0 10px 28px -8px rgb(255 90 0 / 0.48);
+
+    color: var(--ink);
+  }
+
   :where(h1, h2, h3, h4, h5, h6) {
     letter-spacing: -0.035em;
     text-wrap: balance;
+  }
+
+  :where(h1, h2) {
+    font-family: var(--font-display);
   }
 
   ::selection {
@@ -99,6 +230,73 @@
 
   [id] {
     scroll-margin-top: 6rem;
+  }
+}
+
+/* ---------- Materials ---------- */
+
+/* The canvas: four soft glows and the app's line-art tile, inked by the
+   world it is in. It shows between panels; figures never sit on it. */
+.backdrop {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 0% 0%, var(--backdrop-glow-1) 0, transparent 60%),
+    radial-gradient(ellipse at 100% 8%, var(--backdrop-glow-2) 0, transparent 55%),
+    radial-gradient(ellipse at 8% 100%, var(--backdrop-glow-3) 0, transparent 60%),
+    radial-gradient(ellipse at 100% 100%, var(--backdrop-glow-4) 0, transparent 55%), var(--bg);
+}
+
+.backdrop::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-color: var(--backdrop-ink);
+  opacity: var(--backdrop-ink-opacity);
+  -webkit-mask: url('/patterns/trading-doodles.svg') 0 0 / 560px 560px repeat;
+  mask: url('/patterns/trading-doodles.svg') 0 0 / 560px 560px repeat;
+  pointer-events: none;
+  content: '';
+}
+
+/* A glass shell for a section. Titles and prose sit on the glass; data sits
+   in a solid well inside it. Never glass on glass. */
+.glass {
+  border: 1px solid var(--glass-edge);
+  background-color: color-mix(in srgb, var(--surface) var(--glass-fill), transparent);
+  background-image: var(--glass-sheen);
+  box-shadow: var(--glass-highlight), var(--glass-depth), var(--glass-ring), var(--glass-drop);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+}
+
+.well {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background-color: color-mix(in srgb, var(--surface) 92%, transparent);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active), print {
+  .glass {
+    background: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more), (forced-colors: active), print {
+  .backdrop {
+    background: var(--bg);
+  }
+
+  .backdrop::before,
+  .scene {
+    display: none;
   }
 }
 
@@ -191,16 +389,15 @@
 }
 
 .button-primary {
-  background: var(--brand);
-  color: #fff;
+  background: var(--button-sheen), var(--brand);
+  color: var(--brand-ink);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.18),
-    0 1px 2px rgb(8 122 80 / 0.3),
-    0 6px 16px -6px rgb(8 122 80 / 0.55);
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    var(--button-glow);
 }
 
 .button-primary:hover {
-  background: var(--brand-700);
+  filter: brightness(1.06);
 }
 
 .button-outline {
@@ -211,7 +408,7 @@
 }
 
 .button-outline:hover {
-  border-color: #a1a1aa;
+  border-color: var(--subtle);
   background: var(--surface-2);
 }
 
@@ -264,16 +461,39 @@
 }
 
 .chip-success {
-  border-color: var(--brand-200);
-  background: var(--brand-50);
-  color: var(--brand-700);
+  border-color: var(--gain-200);
+  background: var(--gain-50);
+  color: var(--gain-700);
+}
+
+/* Paper money is blue, never the live tone. */
+.chip-paper {
+  border-color: var(--info-200);
+  background: var(--info-50);
+  color: var(--info);
+}
+
+/* Real money is ember. */
+.chip-live {
+  border-color: var(--live-200);
+  background: var(--live-50);
+  color: var(--live-700);
+}
+
+.chip-paper::before,
+.chip-live::before {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: currentColor;
+  content: '';
 }
 
 .chip-success::before {
   width: 0.4rem;
   height: 0.4rem;
   border-radius: 50%;
-  background: var(--brand-500);
+  background: var(--gain);
   content: '';
 }
 
@@ -310,7 +530,11 @@
 }
 
 .positive {
-  color: var(--brand);
+  color: var(--gain);
+}
+
+.negative {
+  color: var(--loss);
 }
 
 .status-dot {
@@ -459,21 +683,32 @@
   min-height: 3.75rem;
   margin-inline: auto;
   padding: 0.5rem 0.6rem 0.5rem 1.1rem;
-  border: 1px solid rgb(228 228 231 / 0.8);
+  border: 1px solid var(--glass-edge);
   border-radius: var(--radius-xl);
-  background: rgb(255 255 255 / 0.78);
-  backdrop-filter: saturate(1.6) blur(14px);
-  -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  background: rgb(255 255 255 / 0.66);
+  box-shadow: var(--glass-highlight), var(--glass-ring);
+  -webkit-backdrop-filter: saturate(1.4) blur(20px);
+  backdrop-filter: saturate(1.4) blur(20px);
   transition:
     box-shadow 0.3s,
     background-color 0.3s,
     border-color 0.3s;
 }
 
+.nav::after {
+  position: absolute;
+  top: 100%;
+  right: 14%;
+  width: 240px;
+  height: 20px;
+  background: url('/patterns/icicles.svg') 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+  content: '';
+}
+
 .site-header.is-scrolled .nav {
-  border-color: var(--line);
-  background: rgb(255 255 255 / 0.92);
-  box-shadow: var(--shadow-md);
+  background: rgb(255 255 255 / 0.86);
+  box-shadow: var(--glass-highlight), var(--glass-ring), var(--shadow-md);
 }
 
 .brand img {
@@ -531,32 +766,30 @@
   overflow: hidden;
   margin-top: -4.5rem;
   padding-top: clamp(8.5rem, 14vw, 10.5rem);
-  background:
-    linear-gradient(to bottom, transparent 70%, var(--bg)),
-    radial-gradient(circle, rgb(24 24 27 / 0.07) 1px, transparent 1.2px) 0 0 / 22px 22px,
-    var(--bg);
 }
 
-.hero-glow {
+/* Scene art from the app (fe/scripts/generate-scene-art.mjs): shards of ice
+   in two corners of the ice canvas, flames along the bottom of the fire one. */
+.scene {
   position: absolute;
   z-index: -1;
-  top: -9rem;
-  left: 50%;
-  width: min(84rem, 160%);
-  height: 38rem;
+  inset: 0;
+  pointer-events: none;
+}
+
+.scene-shards {
   background:
-    radial-gradient(34% 46% at 64% 24%, rgb(245 155 36 / 0.55), transparent 70%),
-    radial-gradient(46% 58% at 42% 22%, #34d399 0%, #0f9966 32%, transparent 72%);
-  opacity: 0.55;
-  transform: translateX(-50%);
-  -webkit-mask-image:
-    repeating-linear-gradient(90deg, #000 0 7px, rgb(0 0 0 / 0.35) 7px 16px),
-    radial-gradient(60% 70% at 50% 18%, #000 30%, transparent 75%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    repeating-linear-gradient(90deg, #000 0 7px, rgb(0 0 0 / 0.35) 7px 16px),
-    radial-gradient(60% 70% at 50% 18%, #000 30%, transparent 75%);
-  mask-composite: intersect;
+    url('/patterns/ice-shards-top.svg') right -60px top -20px / 620px 480px no-repeat,
+    url('/patterns/ice-shards-bottom.svg') left -40px bottom 6rem / 560px 420px no-repeat;
+}
+
+.scene-flames {
+  background:
+    url('/patterns/flames.svg') center bottom / 100% 210px no-repeat,
+    radial-gradient(ellipse at 50% 112%, rgb(255 106 0 / 0.5) 0, transparent 52%);
+  opacity: 0.5;
+  filter: blur(5px);
+  transform-origin: 50% 100%;
 }
 
 .hero-inner {
@@ -576,9 +809,9 @@
   align-items: center;
   gap: 0.6rem;
   padding: 0.35rem 0.85rem 0.35rem 0.7rem;
-  border: 1px solid rgb(8 122 80 / 0.18);
+  border: 1px solid var(--glass-edge);
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.75);
+  background: rgb(255 255 255 / 0.7);
   color: var(--brand-700);
   font-size: 0.8rem;
   font-weight: 550;
@@ -589,17 +822,26 @@
 .hero h1 {
   margin-top: 1.4rem;
   font-size: clamp(2.75rem, 7vw, 5.6rem);
-  font-weight: 600;
-  line-height: 0.98;
-  letter-spacing: -0.06em;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
 }
 
 .hero h1 span {
   display: block;
-  background: linear-gradient(100deg, var(--brand-700) 10%, var(--brand-500) 55%, #22b07a 90%);
+  padding-bottom: 0.08em;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+.ice-text {
+  background-image: linear-gradient(100deg, var(--brand-700) 10%, var(--brand-500) 55%, #22b07a 90%);
+}
+
+/* Ember deep enough to read on ice; the molten gradient is for fire surfaces. */
+.fire-text {
+  background-image: linear-gradient(100deg, #e25a0c, #c2410c 55%, #9a3412);
 }
 
 .hero-description {
@@ -634,7 +876,8 @@
   z-index: -1;
   inset: 8% 6% -6%;
   border-radius: 2rem;
-  background: radial-gradient(closest-side, rgb(8 122 80 / 0.28), transparent);
+  background: radial-gradient(closest-side, var(--preview-glow, rgb(8 122 80 / 0.28)), transparent);
+  transition: background 0.4s;
   filter: blur(30px);
   content: '';
 }
@@ -647,8 +890,8 @@
   border-radius: var(--radius-xl);
   background: var(--bg);
   box-shadow:
-    0 0 0 6px rgb(255 255 255 / 0.6),
-    0 30px 70px -20px rgb(24 24 27 / 0.28),
+    0 0 0 6px color-mix(in srgb, var(--surface) 60%, transparent),
+    0 30px 70px -20px rgb(var(--shade) / 0.28),
     var(--shadow-lg);
   text-align: left;
 }
@@ -660,7 +903,7 @@
   align-items: center;
   gap: 0.9rem;
   padding: 0.9rem 0.3rem;
-  background: var(--night);
+  background: var(--rail);
 }
 
 .app-rail img {
@@ -680,25 +923,22 @@
   gap: 0.2rem;
   padding: 0.4rem 0.1rem;
   border-radius: var(--radius-md);
-  color: var(--night-muted);
+  color: var(--rail-muted);
   font-size: 0.56rem;
   font-weight: 500;
 }
 
 .app-rail li.is-active {
-  background: rgb(52 211 153 / 0.14);
-  color: var(--mint);
+  background: var(--rail-hover);
+  color: var(--rail-accent);
 }
 
-.app-rail-account {
+.app-rail-foot {
   display: grid;
-  place-items: center;
-  width: 1.6rem;
-  height: 1.6rem;
+  justify-items: center;
+  gap: 0.7rem;
   margin-top: auto;
-  border: 1px solid var(--night-line);
-  border-radius: 999px;
-  color: var(--night-muted);
+  color: var(--rail-muted);
 }
 
 .app-sidebar {
@@ -708,6 +948,7 @@
   padding: 1rem 0.65rem;
   border-right: 1px solid var(--line);
   background: var(--surface);
+  transition: background-color 0.4s;
 }
 
 .app-sidebar-product {
@@ -748,29 +989,7 @@
 
 .app-main {
   min-width: 0;
-}
-
-.app-topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.7rem 1.1rem;
-  border-bottom: 1px solid var(--line);
-  background: var(--surface);
-}
-
-.app-breadcrumb {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  color: var(--subtle);
-  font-size: 0.75rem;
-}
-
-.app-breadcrumb span:last-child {
-  color: var(--ink);
-  font-weight: 600;
+  transition: background-color 0.4s;
 }
 
 .app-body {
@@ -804,12 +1023,241 @@
   gap: 0.6rem;
 }
 
-.app-metrics > div,
-.app-panel {
+.app-metrics > div {
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--surface);
   box-shadow: var(--shadow-sm);
+}
+
+.app-panel {
+  border-radius: var(--radius-lg);
+}
+
+.app-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.35rem;
+}
+
+.app-well {
+  margin-top: 0.6rem;
+  padding: 0.7rem 0.7rem 0.6rem;
+  border-radius: var(--radius-md);
+}
+
+.app-well .equity-chart {
+  margin-top: 0;
+  color: var(--subtle);
+}
+
+.chart-plot {
+  color: var(--brand);
+}
+
+.app-rules-note {
+  margin-top: 0.6rem;
+  color: var(--subtle);
+  font-size: 0.68rem;
+  line-height: 1.45;
+}
+
+/* The one molten figure of a live page: real money in open copies. */
+.molten {
+  width: fit-content;
+  background: linear-gradient(100deg, #ffe29a, #ffb347 45%, #ff7a1a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 14px rgb(255 122 26 / 0.28));
+}
+
+/* Stage strip: Simulation and Paper run are ice cubes, Live is coal until it
+   is reached and molten once it is. The tiles keep their materials in both
+   worlds, so a fire page shows ice cubes on fire. */
+.preview-stages {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.1rem;
+}
+
+.preview-hint {
+  color: var(--subtle);
+  font-size: 0.8rem;
+}
+
+.stage-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.stage-link {
+  display: grid;
+  place-items: center;
+  color: var(--subtle);
+}
+
+.stage-tile {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 11.5rem;
+  padding: 0.55rem 0.9rem 0.6rem 0.75rem;
+  border: 1px solid rgb(255 255 255 / 0.98);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(150deg, #ffffff, #eff8f4);
+  box-shadow:
+    inset 0 2px 0 #fff,
+    inset 0 -6px 12px rgb(120 200 166 / 0.15),
+    0 0 0 1px rgb(18 46 37 / 0.05),
+    0 12px 22px -14px rgb(14 90 62 / 0.45);
+  color: #13201a;
+  font: inherit;
+  text-align: left;
+  transition:
+    filter 0.2s,
+    box-shadow 0.2s,
+    background 0.3s;
+}
+
+.stage-tile svg {
+  flex: none;
+  color: #066341;
+}
+
+.stage-tile span {
+  display: grid;
+  line-height: 1.25;
+}
+
+.stage-tile strong {
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.stage-tile small {
+  color: #4c5a52;
+  font-size: 0.72rem;
+}
+
+button.stage-tile {
+  cursor: pointer;
+}
+
+button.stage-tile:hover {
+  filter: brightness(1.04);
+}
+
+button.stage-tile[aria-pressed='true']:not(.stage-tile-live) {
+  outline: 2px solid #0f9966;
+  outline-offset: 1px;
+}
+
+.stage-tile-coal {
+  border-color: rgb(255 150 60 / 0.3);
+  background: linear-gradient(160deg, #2a120a, #170905);
+  box-shadow:
+    inset 0 1px 0 rgb(255 200 140 / 0.2),
+    0 10px 24px -12px rgb(255 90 0 / 0.7);
+  color: #fff1e0;
+}
+
+.stage-tile-coal svg {
+  color: #ffb347;
+}
+
+.stage-tile-coal small {
+  color: #e6c7b0;
+}
+
+.stage-tile-live {
+  border-color: transparent;
+  background: var(--molten);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    var(--molten-glow);
+  color: var(--molten-ink);
+}
+
+.stage-tile-live svg {
+  color: var(--molten-ink);
+}
+
+.stage-tile-live small {
+  color: #4a1c00;
+}
+
+.app-preview[data-stage='live'] {
+  --preview-glow: rgb(255 90 0 / 0.34);
+}
+
+/* Heat gauge: the share of the max loss that is lost or at risk now. Green
+   on paper, ember on real money. */
+.heat-gauge {
+  --heat-from: #fdb07a;
+  --heat-to: #f06a12;
+  --heat-glow: rgb(255 140 26 / 0.55);
+  --heat-ring: rgb(255 150 60 / 0.3);
+
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.7rem;
+  font-size: 0.72rem;
+}
+
+.fire .heat-gauge {
+  --heat-from: #ffd166;
+  --heat-to: #ff8c1a;
+}
+
+.heat-gauge[data-tone='paper'] {
+  --heat-from: #6ee7b7;
+  --heat-to: #087a50;
+  --heat-glow: transparent;
+  --heat-ring: var(--line);
+}
+
+.heat-gauge p {
+  display: flex;
+  justify-content: space-between;
+  color: var(--subtle);
+}
+
+.heat-gauge strong {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.heat-gauge small {
+  color: var(--subtle);
+  font-size: 0.66rem;
+}
+
+.heat-track {
+  height: 0.6rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(var(--shade) / 0.12);
+  box-shadow:
+    inset 0 1px 3px rgb(0 0 0 / 0.25),
+    0 0 0 1px var(--heat-ring);
+}
+
+.fire .heat-track {
+  background: rgb(0 0 0 / 0.5);
+}
+
+.heat-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--heat-from), var(--heat-to));
+  box-shadow: 0 0 10px var(--heat-glow);
+  transition: width 0.4s ease;
 }
 
 .app-metrics > div {
@@ -872,7 +1320,7 @@
   width: 0.8rem;
   height: 2px;
   border-radius: 1rem;
-  background: #a1a1aa;
+  background: var(--subtle);
   content: '';
 }
 
@@ -927,7 +1375,7 @@
 }
 
 .chart-leader {
-  stroke: #a1a1aa;
+  stroke: var(--subtle);
   stroke-width: 1.4;
 }
 
@@ -944,7 +1392,9 @@
 }
 
 .app-rules {
-  margin-top: 0.35rem;
+  margin-top: 0.6rem;
+  padding: 0.1rem 0.7rem;
+  border-radius: var(--radius-md);
   font-size: 0.72rem;
 }
 
@@ -1053,8 +1503,7 @@
 /* ---------- Product tour ---------- */
 
 .product {
-  border-top: 1px solid var(--line);
-  background: var(--surface);
+  padding-top: clamp(3rem, 6vw, 5rem);
 }
 
 .product-tour {
@@ -1070,7 +1519,8 @@
   overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: var(--surface-3);
+  background: color-mix(in srgb, var(--surface-3) 80%, transparent);
+  box-shadow: inset 0 1px 2px rgb(var(--shade) / 0.06);
   scrollbar-width: none;
 }
 
@@ -1112,11 +1562,7 @@
   gap: clamp(2rem, 5vw, 4.5rem);
   margin-top: 2rem;
   padding: clamp(1.25rem, 3.5vw, 2.75rem);
-  border: 1px solid var(--line);
   border-radius: 1.25rem;
-  background:
-    radial-gradient(60% 80% at 100% 0%, var(--brand-50), transparent 70%),
-    var(--surface-2);
 }
 
 .tab-copy h3 {
@@ -1184,10 +1630,8 @@
 
 .tab-visual {
   overflow: hidden;
-  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: var(--surface);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-md);
 }
 
 .tab-visual figcaption {
@@ -1231,10 +1675,6 @@
 
 /* ---------- Copy-trading stages ---------- */
 
-.workflow {
-  background: var(--bg);
-}
-
 .stage-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1248,21 +1688,15 @@
   flex-direction: column;
   overflow: hidden;
   padding: 1.25rem;
-  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
-  transition:
-    border-color 0.25s,
-    box-shadow 0.25s,
-    translate 0.25s var(--ease);
+  transition: translate 0.25s var(--ease);
 }
 
 .stage-card::before {
   position: absolute;
   inset: 0 0 auto;
   height: 2px;
-  background: linear-gradient(90deg, var(--brand), var(--mint), var(--amber));
+  background: linear-gradient(90deg, var(--brand), var(--mint));
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.5s var(--ease);
@@ -1270,8 +1704,6 @@
 }
 
 .stage-card:hover {
-  border-color: var(--line-strong);
-  box-shadow: var(--shadow-md);
   translate: 0 -3px;
 }
 
@@ -1314,9 +1746,7 @@
 
 .mini-table {
   margin-top: 1.1rem;
-  border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  background: var(--surface-2);
 }
 
 .mini-table figcaption {
@@ -1362,14 +1792,157 @@
   text-align: right;
 }
 
-/* ---------- Algo research ---------- */
+/* ---------- Live capital (fire) ---------- */
 
-.research {
-  border-block: 1px solid var(--line);
-  background:
-    radial-gradient(50% 60% at 0% 100%, var(--brand-50), transparent 70%),
-    var(--surface);
+.live {
+  overflow: hidden;
+  border-block: 1px solid rgb(255 150 60 / 0.4);
+  box-shadow:
+    0 -10px 28px -12px rgb(255 90 0 / 0.38),
+    0 10px 28px -12px rgb(255 90 0 / 0.38);
 }
+
+.live .eyebrow {
+  color: var(--live);
+}
+
+.path {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding: clamp(1.1rem, 2.5vw, 1.75rem);
+  border-radius: var(--radius-xl);
+}
+
+.path .stage-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+}
+
+.path .stage-tile {
+  min-width: 0;
+}
+
+.path-notes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 calc(0.8rem + 14px);
+  margin-top: 1rem;
+}
+
+.path-notes h3 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.path-notes p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.live-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.live-plan {
+  position: sticky;
+  top: 6rem;
+  padding: 1rem;
+  border-radius: var(--radius-xl);
+}
+
+.live-plan figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.live-plan-body {
+  display: grid;
+  margin-top: 0.8rem;
+  padding: 1rem;
+  border-radius: var(--radius-lg);
+}
+
+.money-at-work {
+  display: grid;
+}
+
+.money-at-work p {
+  color: var(--subtle);
+  font-size: 0.72rem;
+  font-weight: 550;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.money-at-work strong {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.money-at-work small {
+  color: var(--subtle);
+  font-size: 0.74rem;
+}
+
+.live-plan .heat-gauge {
+  margin-top: 1.1rem;
+  font-size: 0.8rem;
+}
+
+.live-plan .app-rules {
+  margin-top: 0.9rem;
+  padding: 0;
+  font-size: 0.8rem;
+}
+
+.guards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.guards li {
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+}
+
+.guards h3 {
+  margin-top: 1rem;
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+
+.guards p {
+  margin-top: 0.45rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.live-note {
+  max-width: 70ch;
+  margin: 1.75rem auto 0;
+  color: var(--subtle);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ---------- Algo research ---------- */
 
 .research-grid {
   display: grid;
@@ -1389,10 +1962,7 @@
 
 .study {
   padding: clamp(1rem, 2.5vw, 1.75rem);
-  border: 1px solid var(--line);
   border-radius: var(--radius-xl);
-  background: var(--surface);
-  box-shadow: var(--shadow-lg);
 }
 
 .study figcaption h3 {
@@ -1470,43 +2040,14 @@
   line-height: 1.55;
 }
 
-.study-verdicts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--surface-3);
-}
-
-.score {
-  display: inline-block;
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 600;
-}
-
-.pass {
-  background: var(--brand-50);
-  color: var(--brand-700);
-}
-
-.fail {
-  background: #fef2f2;
-  color: #b91c1c;
-}
-
-.inconclusive {
-  background: #fffbeb;
-  color: #b45309;
-}
-
 /* ---------- Stats ---------- */
 
 .stats {
-  border-bottom: 1px solid var(--line);
-  background: var(--bg);
+  padding-bottom: clamp(4.5rem, 9vw, 7.5rem);
+}
+
+.stats-grid {
+  border-radius: var(--radius-xl);
 }
 
 .stats-grid {
@@ -1536,6 +2077,7 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  font-family: var(--font-display);
   font-size: clamp(2.75rem, 5.5vw, 4.25rem);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -1565,7 +2107,7 @@
   inset: 0;
   background:
     radial-gradient(40% 50% at 85% 10%, rgb(52 211 153 / 0.16), transparent 70%),
-    radial-gradient(30% 40% at 10% 90%, rgb(245 155 36 / 0.08), transparent 70%),
+    radial-gradient(30% 40% at 10% 90%, rgb(255 255 255 / 0.05), transparent 70%),
     linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px) 0 0 / 48px 48px,
     linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px) 0 0 / 48px 48px;
   -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
@@ -1711,10 +2253,6 @@
 
 /* ---------- Platform ---------- */
 
-.platform {
-  background: var(--bg);
-}
-
 .platform-intro,
 .platform-notes {
   display: grid;
@@ -1749,11 +2287,7 @@
   gap: var(--stage-gap);
   margin-block: clamp(2rem, 4vw, 3rem);
   padding: clamp(1rem, 3vw, 2rem);
-  border: 1px solid var(--line);
   border-radius: 1.25rem;
-  background:
-    radial-gradient(circle, rgb(24 24 27 / 0.06) 1px, transparent 1.2px) 0 0 / 18px 18px,
-    var(--surface-2);
 }
 
 .architecture-layers {
@@ -1905,13 +2439,13 @@
 }
 
 .architecture-chains li {
-  display: grid;
-  place-items: center;
-  width: 1.85rem;
-  height: 1.85rem;
+  padding: 0.1rem 0.5rem;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: var(--surface);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 0.7rem;
+  font-weight: 550;
 }
 
 .architecture-foundation .architecture-items {
@@ -1995,14 +2529,14 @@
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: var(--night);
+  background: var(--rail);
   color: var(--night-ink);
 }
 
 .site-footer::before {
   display: block;
   height: 3px;
-  background: linear-gradient(90deg, var(--brand) 0, var(--mint) 70%, var(--amber));
+  background: linear-gradient(90deg, var(--brand) 0, var(--mint) 55%, #ff9f1c 85%, #ff6a00);
   content: '';
 }
 
@@ -2011,7 +2545,7 @@
   z-index: -1;
   inset: 0;
   background:
-    linear-gradient(90deg, var(--night) 35%, rgb(12 20 17 / 0.6)),
+    linear-gradient(90deg, var(--rail) 35%, rgb(13 42 32 / 0.6)),
     url('/research-hero.webp') right 40% / min(100%, 58rem) auto no-repeat;
   opacity: 0.9;
 }
@@ -2068,7 +2602,8 @@
 
 .footer-legal {
   padding-bottom: 1.75rem;
-  color: #6f8479;
+  max-width: 90ch;
+  color: #9fb3a8;
   font-size: 0.78rem;
 }
 
@@ -2095,8 +2630,8 @@
     animation: tilt-in 1.3s 0.3s var(--ease) both;
   }
 
-  .hero-glow {
-    animation: glow-drift 16s ease-in-out infinite alternate;
+  .scene-flames {
+    animation: flame-breathe 2.2s ease-in-out infinite alternate;
   }
 
   .status-dot::after,
@@ -2270,13 +2805,13 @@
   }
 }
 
-@keyframes glow-drift {
+@keyframes flame-breathe {
   from {
-    transform: translateX(-52%) scale(1);
+    transform: scaleY(1);
   }
 
   to {
-    transform: translateX(-48%) scale(1.06);
+    transform: scaleY(1.07);
   }
 }
 
@@ -2397,8 +2932,17 @@
   }
 
   .agents-grid,
-  .research-grid {
+  .research-grid,
+  .live-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .live-plan {
+    position: static;
+  }
+
+  .nav::after {
+    display: none;
   }
 
   .research-copy {
@@ -2424,8 +2968,36 @@
   .architecture-foundation .architecture-items,
   .stage-grid,
   .pillars,
+  .guards,
+  .path-notes,
+  .path .stage-strip,
   .app-panels {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .path-notes {
+    gap: 0.8rem;
+  }
+
+  .path-notes h3 {
+    position: static;
+    width: auto;
+    height: auto;
+    clip: auto;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .stage-link {
+    display: none;
+  }
+
+  .stage-strip {
+    width: 100%;
+  }
+
+  .preview-stages .stage-tile {
+    flex: 1 1 100%;
   }
 
   .app-metrics {
@@ -2468,7 +3040,7 @@
     border-left: 0;
   }
 
-  .app-heading .chip {
+  .app-badges .chip:first-child {
     display: none;
   }
 }

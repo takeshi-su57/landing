@@ -9,47 +9,47 @@ import { docsUrl } from '../../config/public-site-urls';
 
 const steps = [
   {
-    title: 'Find traders',
-    body: 'Filter by venue, activity and history. A selection cutoff ranks traders only on what was known at the time.',
+    title: 'Pick the leaders',
+    body: 'Rank traders by venue, activity and history. Each window chooses its leaders only from what was known before it began.',
     Icon: ScanSearch,
-    previewTitle: 'Selection criteria',
+    previewTitle: 'Layer 1 · Selection',
     previewRows: [
-      ['Venue', 'Gains Network'],
-      ['Selection cutoff', 'Sep 30'],
-      ['Signal basis', 'Directional PnL'],
+      ['Venues', 'gTrade, GMX'],
+      ['Chosen from', 'History before the window'],
+      ['Leaders a window', 'Top 20'],
     ],
   },
   {
-    title: 'Replay the trades',
-    body: 'Mirror the leader or take the opposite side. The follower ledger shows the PnL and fees of every trade.',
+    title: 'Pick the trades',
+    body: 'Mirror a leader or take the opposite side, and copy only the trades inside your ranges of collateral, size and leverage.',
     Icon: ChartNoAxesCombined,
-    previewTitle: 'Follower ledger',
+    previewTitle: 'Layer 2 · Trades',
     previewRows: [
       ['Direction', 'Reverse copy'],
-      ['Directional PnL', '+$520'],
-      ['Modeled fees', '−$140'],
+      ['Leader leverage', '1–25x'],
+      ['Leader collateral', '$500 and up'],
     ],
   },
   {
-    title: 'Test portfolio limits',
-    body: 'Replay as one account with a bankroll and exposure limits. See which entries are rejected and how drawdown changes.',
+    title: 'Run one account',
+    body: 'Replay every copy as one account that shares its money across venues: copy size, exposure limits, and daily loss and drawdown stops.',
     Icon: SlidersHorizontal,
-    previewTitle: 'Portfolio replay',
+    previewTitle: 'Layer 3 · Account',
     previewRows: [
-      ['Starting bankroll', '$10,000'],
-      ['Exposure per market side', '30% of equity'],
-      ['Rejected entries', '8'],
+      ['Starting money', '$10,000'],
+      ['Size of each copy', '2% of the account'],
+      ['Copies refused', '8'],
     ],
   },
   {
-    title: 'Sweep and compare',
-    body: 'Run one research across many selection rules and periods, then compare the arms side by side on the same trades.',
+    title: 'Fit the platform',
+    body: 'Apply what the execution venue allows: the pair has to exist there, leverage stops at the market’s maximum, and no order is too small to send.',
     Icon: Workflow,
-    previewTitle: 'Research',
+    previewTitle: 'Layer 4 · Platform',
     previewRows: [
-      ['Selection policies', '4 arms'],
-      ['Periods', '2025 Q1, Q2'],
-      ['Best arm', 'Ranked by net PnL'],
+      ['Executes on', 'Hyperliquid'],
+      ['Leverage', 'Capped at market max'],
+      ['Smallest order', '$10'],
     ],
   },
 ];
@@ -59,17 +59,17 @@ export function ProofSection() {
     <section id="workflow" className="section workflow" aria-labelledby="workflow-title">
       <div className="shell">
         <div className="section-intro" data-reveal>
-          <p className="eyebrow">Copy-trading workflow</p>
-          <h2 id="workflow-title">From trader history to portfolio risk.</h2>
+          <p className="eyebrow">Copy-trading research</p>
+          <h2 id="workflow-title">From a trader’s history to an account you could run.</h2>
           <p className="section-description">
-            Four stages turn a trader’s past positions into follower results under your rules.
+            Four layers of rules turn past positions into the result of one follower account.
             Nothing is assumed: each number links back to the trades behind it.
           </p>
         </div>
-        <ol className="stage-grid" role="list" aria-label="Workflow stages">
+        <ol className="stage-grid" role="list" aria-label="Research layers">
           {steps.map(({ title, body, Icon, previewTitle, previewRows }, index) => (
             <li
-              className="stage-card"
+              className="stage-card glass"
               key={title}
               data-reveal
               style={{ ['--delay' as string]: `${index * 90}ms` }}
@@ -84,7 +84,7 @@ export function ProofSection() {
               </div>
               <h3>{title}</h3>
               <p>{body}</p>
-              <figure className="mini-table">
+              <figure className="mini-table well">
                 <figcaption>
                   <span>{previewTitle}</span>
                   <span className="mini-label">Example</span>
@@ -103,8 +103,9 @@ export function ProofSection() {
         </ol>
         <div className="section-note" data-reveal>
           <p>
-            Replays model liquidation from historical price paths, so a position that would have
-            been closed by the exchange is closed in the simulation too.
+            Change a rule and the research keeps both versions as variants in one tree. A replay
+            steps through any of them, showing each copy or skip with the state of the account at
+            that moment, and closes a position where the exchange would have liquidated it.
           </p>
           <a className="text-link" href={`${docsUrl.replace(/\/$/, '')}/guides/create-simulation`}>
             Read the simulation guide <ArrowRight size={16} aria-hidden="true" />

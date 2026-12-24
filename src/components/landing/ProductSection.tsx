@@ -1,21 +1,20 @@
 import {
   Activity,
+  AppWindow,
   BookOpen,
   Bot,
   ChartColumn,
   Check,
   Cpu,
   Database,
-  Flag,
   GitBranch,
   HardDrive,
   Layers,
-  Search,
+  LayoutDashboard,
   ShieldCheck,
   Terminal,
   TrendingUp,
   Trophy,
-  UserSearch,
   Workflow,
   type LucideIcon,
 } from 'lucide-react';
@@ -43,24 +42,25 @@ const areas: Area[] = [
     tab: 'Copy Trading',
     Icon: Trophy,
     title: 'Pick a trader with the evidence in front of you.',
-    body: 'Leaderboards rank traders on what was known at a cutoff date, so a ranking never leans on the future. Replays show what following them would have done to your account, trade by trade.',
+    body: 'Leaderboards rank traders only on what was known before each window, so a ranking never leans on the future. A research replays following them as one account, and the trading desk runs the winning setup on paper and then live.',
     points: [
       'Mirror a trader or take the opposite side',
-      'One-account portfolio replay with bankroll and exposure limits',
-      'Share a leaderboard or simulation through an expiring read-only link',
+      'Change the account rules and see the same trades again as a new variant',
+      'Publish a finished variant to a paper run from the research page',
     ],
     modules: [
       { label: 'Leaderboards', Icon: Trophy },
-      { label: 'Simulations', Icon: Layers },
       { label: 'Researches', Icon: Workflow },
+      { label: 'Simulations', Icon: Layers },
+      { label: 'Trading desk', Icon: LayoutDashboard },
     ],
     visual: {
-      caption: 'Research sweep',
+      caption: 'Research variants',
       rows: [
-        ['Selection rule', 'Directional PnL, top 20'],
-        ['Simulations', '12 completed'],
-        ['Best follower net PnL', '+$1,240', 'positive'],
-        ['Shared with', 'Read-only link, 7 days'],
+        ['Root', 'Reverse copy, 4 venues'],
+        ['Account variants', '6 compared'],
+        ['Best net P&L', '+$1,240', 'positive'],
+        ['Published', 'Paper run, day 12'],
       ],
     },
   },
@@ -68,28 +68,26 @@ const areas: Area[] = [
     id: 'algo',
     tab: 'Algo Trading',
     Icon: GitBranch,
-    title: 'Build a strategy. Prove it on data it has never seen.',
-    body: 'Strategies are versioned compositions of signals, filters, exits and sizing. Backtests run on frozen datasets, parameter searches explore the training window, and a study validates the winner once on unseen dates.',
+    title: 'Build a strategy and backtest it on frozen data.',
+    body: 'Strategies are versioned compositions of signals, filters, exits and sizing. Backtests run on frozen datasets, and a paper session runs a strategy on live candles without sending an order.',
     points: [
-      'Optuna parameter search with a live dashboard',
-      'Every run records dataset checksum and engine revision',
-      'Paper trading on Hyperliquid with order-book-priced fills',
+      'Every saved strategy version is immutable',
+      'Every run records its dataset checksum and engine revision',
+      'Paper sessions on Hyperliquid BTC/USD, with fills priced from the order book',
     ],
     modules: [
       { label: 'Strategies', Icon: GitBranch },
       { label: 'Backtests', Icon: ChartColumn },
-      { label: 'Search', Icon: Search },
-      { label: 'Studies', Icon: Flag },
       { label: 'Paper trading', Icon: TrendingUp },
-      { label: 'Wallet analysis', Icon: UserSearch },
+      { label: 'Datasets', Icon: Database },
     ],
     visual: {
-      caption: 'Study verdict',
+      caption: 'Backtest run',
       rows: [
-        ['Candidate', 'trend-breakout v7'],
-        ['Training trials', '400'],
-        ['Unseen window', '2025 Q2'],
-        ['Verdict', 'Pass', 'positive'],
+        ['Strategy', 'trend-breakout v7'],
+        ['Dataset', 'BTC/USDT 1s, frozen'],
+        ['Engine revision', 'Recorded'],
+        ['Orders sent', 'None', 'positive'],
       ],
     },
   },
@@ -98,44 +96,44 @@ const areas: Area[] = [
     tab: 'Infra',
     Icon: Cpu,
     title: 'The machinery underneath, in plain view.',
-    body: 'Market data, the node fleet, storage and the knowledge store each have their own page. Everything is collected once, checked, and kept as files that every chart, replay and backtest reads.',
+    body: 'Event data, market data, the node fleet and the archive each have their own page. Everything is collected once, checked, and kept as files that every chart, replay and backtest reads.',
     points: [
-      'Binance spot candles at one-second resolution, checked against provider checksums',
-      'Finished runs move to a file archive and reopen on demand',
-      'A searchable knowledge store of every study, note and verdict',
+      'Trade records kept as monthly Parquet files, with checked copies on the nodes',
+      'A daily off-server archive, tested each week by rebuilding the database from it',
+      'One-button upgrades that return to the last release if the new one is unhealthy',
     ],
     modules: [
-      { label: 'Market data', Icon: Database },
+      { label: 'Event data', Icon: Database },
       { label: 'Nodes', Icon: Cpu },
-      { label: 'Storage', Icon: HardDrive },
-      { label: 'Knowledge', Icon: BookOpen },
+      { label: 'Archive', Icon: HardDrive },
       { label: 'Nervous system', Icon: Activity },
     ],
     visual: {
-      caption: 'BTC/USDT · 1s',
+      caption: 'Event data · GMX',
       rows: [
-        ['Coverage', '2022-01 → today'],
-        ['Checksums verified', 'All months', 'positive'],
-        ['Format', 'Parquet'],
-        ['Finished runs', 'Archived as files'],
+        ['Format', 'Parquet, one file a month'],
+        ['Copies on nodes', 'Verified', 'positive'],
+        ['Off-server archive', 'Daily'],
+        ['Restore drill', 'Weekly'],
       ],
     },
   },
   {
     id: 'agents',
-    tab: 'Research agent',
+    tab: 'AI Agents',
     Icon: Bot,
     title: 'Let an agent do the legwork, inside guardrails you set.',
     body: 'Connect Claude, Codex or any MCP client as a researcher. Agents design and run studies through the same permissions as a person, and anything that touches someone else’s work waits for your approval.',
     points: [
       'Scoped tokens tied to an account and its role',
       'You set the highest model and effort each agent may use',
-      'Every verdict passes an automatic audit before a study closes',
+      'Browser agents learn a workflow from a chat or a recording',
     ],
     modules: [
       { label: 'Research agent', Icon: Terminal },
-      { label: 'MCP access', Icon: ShieldCheck },
       { label: 'Knowledge', Icon: BookOpen },
+      { label: 'MCP access', Icon: ShieldCheck },
+      { label: 'Browser agents', Icon: AppWindow },
     ],
     visual: {
       caption: 'Agent activity',
@@ -177,11 +175,11 @@ export function ProductSection() {
       <div className="shell">
         <div className="section-intro" data-reveal>
           <p className="eyebrow">The product</p>
-          <h2 id="product-title">Three products. One way of proving an idea.</h2>
+          <h2 id="product-title">Four products. One way of proving an idea.</h2>
           <p className="section-description">
             The same product rail you see in the app: Copy Trading, Algo Trading, the Infra they run
-            on, and a research agent that works across all three. Each one stores the evidence
-            behind every result.
+            on, and the AI Agents that work across all three. Each one keeps the evidence behind
+            every result.
           </p>
         </div>
 
@@ -213,7 +211,7 @@ export function ProductSection() {
             id={`${baseId}-${area.id}-panel`}
             role="tabpanel"
             aria-labelledby={`${baseId}-${area.id}-tab`}
-            className="tab-panel"
+            className="tab-panel glass"
           >
             <div className="tab-copy">
               <h3>{area.title}</h3>
@@ -235,7 +233,7 @@ export function ProductSection() {
                 ))}
               </ul>
             </div>
-            <figure className="tab-visual">
+            <figure className="tab-visual well">
               <figcaption>
                 <span>{area.visual.caption}</span>
                 <span className="chip">Example</span>
