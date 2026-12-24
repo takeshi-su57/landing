@@ -37,6 +37,22 @@
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#F3F9F6" />
+    <script>
+      // Light, dark or same as device (the default), kept in this browser.
+      // Set before the first paint so the page never flashes the wrong theme.
+      (function () {
+        try {
+          var choice = localStorage.getItem('theme');
+          var dark =
+            choice === 'dark' ||
+            (choice !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+          if (dark) {
+            document.documentElement.classList.add('dark');
+            document.querySelector('meta[name="theme-color"]').content = '#0B120E';
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />

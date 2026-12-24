@@ -96,6 +96,12 @@
     --night-muted: #a8bab0;
     --molten: linear-gradient(100deg, #ffd166, #ff9f1c 45%, #ff6a00);
     --molten-ink: #2a0c00;
+    /* Ember deep enough to read on ice; the molten gradient is for dark surfaces. */
+    --ember-text: linear-gradient(100deg, #e25a0c, #c2410c 55%, #9a3412);
+    --scene-shards:
+      url('/patterns/ice-shards-top.svg') right -60px top -20px / 620px 480px no-repeat,
+      url('/patterns/ice-shards-bottom.svg') left -40px bottom 6rem / 560px 420px no-repeat;
+    --icicles: url('/patterns/icicles.svg') 0 0 / 100% 100% no-repeat;
     --molten-glow: 0 0 0 1px rgb(255 120 0 / 0.5), 0 10px 28px -8px rgb(255 90 0 / 0.48);
 
     /* Canvas backdrop: white light and a trace of mint, the line-art tile in brand green. */
@@ -136,6 +142,74 @@
     line-height: 1.55;
     font-feature-settings: 'cv11', 'ss01';
     -webkit-font-smoothing: antialiased;
+  }
+
+  /* Ice at night: the dark theme (fe/styles/theme.css, `.dark`). The scales
+     turn over, so a token means the same in both themes and no rule needs a
+     dark variant. `dark` is put on <html> before the first paint by the
+     script in index.html; the theme button in the nav changes it. */
+  .dark {
+    color-scheme: dark;
+
+    --bg: #0b120e;
+    --surface: #111a15;
+    --surface-2: #151f1a;
+    --surface-3: #1b2721;
+    --ink: #e9efea;
+    --ink-2: #dde4de;
+    --muted: #a9b6ad;
+    --subtle: #8c9b91;
+    --line: #27352d;
+    --line-strong: #36463c;
+    --shade: 0 0 0;
+    --brand: #34d399;
+    --brand-ink: #04261a;
+    --brand-500: #2bbf87;
+    --brand-700: #6ee7b7;
+    --brand-50: color-mix(in srgb, #34d399 9%, #111a15);
+    --brand-100: color-mix(in srgb, #34d399 15%, #111a15);
+    --brand-200: color-mix(in srgb, #34d399 26%, #111a15);
+    --gain: #34d399;
+    --gain-50: color-mix(in srgb, #34d399 9%, #111a15);
+    --gain-200: color-mix(in srgb, #34d399 26%, #111a15);
+    --gain-700: #6ee7b7;
+    --loss: #fb7190;
+    --loss-50: color-mix(in srgb, #f43f68 11%, #111a15);
+    --live: #fb923c;
+    --live-50: color-mix(in srgb, #fb923c 10%, #111a15);
+    --live-200: color-mix(in srgb, #fb923c 28%, #111a15);
+    --live-700: #fdba74;
+    --info: #93c5fd;
+    --info-50: color-mix(in srgb, #3b82f6 12%, #111a15);
+    --info-200: color-mix(in srgb, #3b82f6 32%, #111a15);
+    --amber: #f59b24;
+    --amber-50: color-mix(in srgb, #f59b24 10%, #111a15);
+    --rail: #070c09;
+    --rail-hover: #1b2721;
+    --rail-line: #27352d;
+    --rail-muted: #c8d2c9;
+    --night: #070c09;
+    --ember-text: linear-gradient(100deg, #ffd166, #ff9f1c 45%, #ff6a00);
+    --scene-shards: none;
+    --icicles: none;
+
+    /* The glows are brand green mixed into the page, the doodles a faint mint. */
+    --backdrop-glow-1: #142619;
+    --backdrop-glow-2: #0f241c;
+    --backdrop-glow-3: #102a1f;
+    --backdrop-glow-4: #161f12;
+    --backdrop-ink: #6ee7b7;
+    --backdrop-ink-opacity: 0.045;
+
+    /* Darker glass, a frost-lit edge, no white glare. */
+    --glass-fill: 72%;
+    --glass-edge: rgb(233 239 234 / 0.12);
+    --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.08);
+    --glass-depth: inset 0 -12px 26px rgb(52 211 153 / 0.04);
+    --glass-sheen: none;
+    --glass-ring: 0 0 0 1px rgb(0 0 0 / 0.25);
+    --glass-drop: 0 10px 28px -16px rgb(0 0 0 / 0.6);
+    --button-glow: 0 10px 20px -10px rgb(52 211 153 / 0.45);
   }
 
   /* Fire: live capital. Token values only. */
@@ -685,7 +759,7 @@
   padding: 0.5rem 0.6rem 0.5rem 1.1rem;
   border: 1px solid var(--glass-edge);
   border-radius: var(--radius-xl);
-  background: rgb(255 255 255 / 0.66);
+  background: color-mix(in srgb, var(--surface) 66%, transparent);
   box-shadow: var(--glass-highlight), var(--glass-ring);
   -webkit-backdrop-filter: saturate(1.4) blur(20px);
   backdrop-filter: saturate(1.4) blur(20px);
@@ -701,13 +775,13 @@
   right: 14%;
   width: 240px;
   height: 20px;
-  background: url('/patterns/icicles.svg') 0 0 / 100% 100% no-repeat;
+  background: var(--icicles);
   pointer-events: none;
   content: '';
 }
 
 .site-header.is-scrolled .nav {
-  background: rgb(255 255 255 / 0.86);
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
   box-shadow: var(--glass-highlight), var(--glass-ring), var(--shadow-md);
 }
 
@@ -746,6 +820,35 @@
   gap: 0.4rem;
 }
 
+.brand-dark,
+.dark .brand-light {
+  display: none;
+}
+
+.dark .brand-dark {
+  display: block;
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.theme-toggle:hover {
+  background: var(--surface-3);
+  color: var(--ink);
+}
+
 .nav-toggle {
   display: none;
   place-items: center;
@@ -778,9 +881,7 @@
 }
 
 .scene-shards {
-  background:
-    url('/patterns/ice-shards-top.svg') right -60px top -20px / 620px 480px no-repeat,
-    url('/patterns/ice-shards-bottom.svg') left -40px bottom 6rem / 560px 420px no-repeat;
+  background: var(--scene-shards);
 }
 
 .scene-flames {
@@ -811,7 +912,7 @@
   padding: 0.35rem 0.85rem 0.35rem 0.7rem;
   border: 1px solid var(--glass-edge);
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.7);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
   color: var(--brand-700);
   font-size: 0.8rem;
   font-weight: 550;
@@ -839,9 +940,8 @@
   background-image: linear-gradient(100deg, var(--brand-700) 10%, var(--brand-500) 55%, #22b07a 90%);
 }
 
-/* Ember deep enough to read on ice; the molten gradient is for fire surfaces. */
 .fire-text {
-  background-image: linear-gradient(100deg, #e25a0c, #c2410c 55%, #9a3412);
+  background-image: var(--ember-text);
 }
 
 .hero-description {
@@ -2545,7 +2645,7 @@ button.stage-tile[aria-pressed='true']:not(.stage-tile-live) {
   z-index: -1;
   inset: 0;
   background:
-    linear-gradient(90deg, var(--rail) 35%, rgb(13 42 32 / 0.6)),
+    linear-gradient(90deg, var(--rail) 35%, color-mix(in srgb, var(--rail) 60%, transparent)),
     url('/research-hero.webp') right 40% / min(100%, 58rem) auto no-repeat;
   opacity: 0.9;
 }

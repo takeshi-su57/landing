@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { App } from './app';
 
 it('orders the sections and links every one from both navigations', () => {
@@ -156,4 +156,29 @@ it('says that live capital is gated and off by default', () => {
   expect(within(guards).getByText(/off by default/i)).toBeVisible();
   expect(within(live).getByText(/does not show that a strategy\s+makes money/i)).toBeVisible();
   expect(screen.getByText(/can lose all the money/i)).toBeVisible();
+});
+
+it('cycles the theme between device, light and dark and keeps the choice', () => {
+  // The test environment has no storage: a stand-in with the same calls.
+  const kept = new Map<string, string>();
+  vi.stubGlobal('localStorage', {
+    getItem: (key: string) => kept.get(key) ?? null,
+    setItem: (key: string, value: string) => void kept.set(key, value),
+    removeItem: (key: string) => void kept.delete(key),
+  });
+  render(<App />);
+  const root = document.documentElement;
+
+  fireEvent.click(screen.getByRole('button', { name: /theme: same as device/i }));
+  expect(root).not.toHaveClass('dark');
+  expect(window.localStorage.getItem('theme')).toBe('light');
+
+  fireEvent.click(screen.getByRole('button', { name: /theme: light/i }));
+  expect(root).toHaveClass('dark');
+  expect(window.localStorage.getItem('theme')).toBe('dark');
+
+  fireEvent.click(screen.getByRole('button', { name: /theme: dark/i }));
+  expect(root).not.toHaveClass('dark');
+  expect(window.localStorage.getItem('theme')).toBeNull();
+  vi.unstubAllGlobals();
 });
