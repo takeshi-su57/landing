@@ -3,7 +3,7 @@ import { Footer } from './components/landing/Footer';
 import { HeroSection } from './components/landing/HeroSection';
 import { LabNotesSection } from './components/landing/LabNotesSection';
 import { LiveSection } from './components/landing/LiveSection';
-import { useScrollReveal } from './components/landing/motion';
+import { usePointerDepth, useScrollReveal } from './components/landing/motion';
 import { Navbar } from './components/landing/Navbar';
 import { PlatformSection } from './components/landing/PlatformSection';
 import { ProductSection } from './components/landing/ProductSection';
@@ -12,6 +12,7 @@ import { StatsSection } from './components/landing/StatsSection';
 
 export function App() {
   useScrollReveal();
+  usePointerDepth();
 
   return (
     <div id="top" className="backdrop">
