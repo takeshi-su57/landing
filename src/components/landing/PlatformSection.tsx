@@ -10,10 +10,10 @@ import {
   Orbit,
   Server,
   Sun,
+  Waypoints,
   type LucideIcon,
 } from 'lucide-react';
 import type { ComponentType } from 'react';
-import { ArbitrumIcon, BaseIcon, EthereumIcon, MegaEthIcon, PolygonIcon } from '../icons/chains';
 import { AvntIcon, GmxIcon, GnsIcon } from '../icons/protocols';
 import type { SVGProps } from '../icons/types';
 
@@ -41,14 +41,11 @@ const layers: DiagramLayer[] = [
       { name: 'Gains Network', detail: 'gTrade v6 to v10', Icon: GnsIcon },
       { name: 'GMX', detail: 'v1 and v2', Icon: GmxIcon },
       { name: 'Avantis', detail: 'v1 and v2', Icon: AvntIcon },
-      {
-        name: 'Jupiter Perps',
-        detail: 'Daily fill ingest',
-        Icon: lucide(Orbit),
-      },
+      { name: 'Jupiter Perps', detail: 'On Solana', Icon: lucide(Orbit) },
+      { name: 'GMTrade', detail: 'GMX v2 on Solana', Icon: lucide(Waypoints) },
       {
         name: 'Hyperliquid',
-        detail: 'Candles, order book, funding',
+        detail: 'Leaders, order book, funding',
         Icon: lucide(ChartCandlestick),
       },
       { name: 'Binance', detail: 'One-second spot archive', Icon: lucide(Sun) },
@@ -59,18 +56,12 @@ const layers: DiagramLayer[] = [
     summary: 'One NestJS codebase, run as separate roles',
     Icon: Server,
     items: [
-      {
-        name: 'Copy trading',
-        detail: 'Scans contracts and routes leader actions',
-      },
-      {
-        name: 'Analytics',
-        detail: 'Leaderboards, PnL snapshots, simulation dispatch',
-      },
-      {
-        name: 'Algo trading',
-        detail: 'Backtests, searches, paper sessions, price reconcile',
-      },
+      { name: 'Copy trading', detail: 'Watches leaders and sends follower trades' },
+      { name: 'Analytics', detail: 'Leaderboards, simulation dispatch, alerts' },
+      { name: 'Data', detail: 'History ingest, rebuilds, account replays' },
+      { name: 'Virtual trading', detail: 'The paper venue: fills at real prices' },
+      { name: 'Algo trading', detail: 'Backtests and paper sessions' },
+      { name: 'Vault', detail: 'A separate process that holds keys and signs' },
     ],
   },
   {
@@ -80,11 +71,8 @@ const layers: DiagramLayer[] = [
     items: [
       { name: 'GraphQL', detail: 'Queries, mutations, live subscriptions' },
       { name: 'MCP', detail: 'Permission-checked research tools' },
-      {
-        name: 'Node gateway',
-        detail: 'Signed task exchange and gRPC sessions',
-      },
-      { name: 'Notifications', detail: 'Telegram cards and webhooks' },
+      { name: 'Node gateway', detail: 'Signed task exchange and live sessions' },
+      { name: 'Notifications', detail: 'An alert bell, and Telegram for what is urgent' },
     ],
   },
   {
@@ -92,32 +80,21 @@ const layers: DiagramLayer[] = [
     summary: 'Where research is planned, run and reviewed',
     Icon: MonitorSmartphone,
     items: [
-      { name: 'Web app', detail: 'Three products on one rail, wallet sign-in' },
+      { name: 'Web app', detail: 'Four products on one rail, email or wallet sign-in' },
       { name: 'AI agents', detail: 'Claude, Codex or any MCP client' },
-      { name: 'Research agent', detail: 'Unattended, supervised sessions' },
+      { name: 'Chrome extension', detail: 'Shares a page, records it, runs browser agents' },
+      { name: 'Desktop app', detail: 'Computer use outside the browser' },
     ],
   },
 ];
 
-const chains: { name: string; Icon: ComponentType<SVGProps> }[] = [
-  { name: 'Arbitrum', Icon: ArbitrumIcon },
-  { name: 'Base', Icon: BaseIcon },
-  { name: 'Polygon', Icon: PolygonIcon },
-  { name: 'Ethereum', Icon: EthereumIcon },
-  { name: 'MegaETH', Icon: MegaEthIcon },
-];
+const chains = ['Arbitrum', 'Base', 'Polygon', 'Avalanche', 'Solana'];
 
 const stores: DiagramItem[] = [
-  {
-    name: 'Postgres',
-    detail: 'Trade history, live runs and the knowledge store',
-  },
-  { name: 'Redis', detail: 'Service messaging and dispatch queues' },
-  { name: 'ClickHouse', detail: 'Nervous system events and traces' },
-  {
-    name: 'Archive',
-    detail: 'Verified market data and finished runs, as files',
-  },
+  { name: 'Postgres', detail: 'People, plans, researches, the paper ledger and the knowledge store' },
+  { name: 'Redis', detail: 'The message bus between services' },
+  { name: 'ClickHouse', detail: 'Nervous system events, health and issues' },
+  { name: 'Files', detail: 'Trade records as monthly Parquet files, market data, finished runs' },
 ];
 
 const lanes = ['Simulations', 'Backtests', 'Paper sessions', 'Data ingest'];
@@ -145,16 +122,16 @@ export function PlatformSection() {
         <div className="platform-intro" data-reveal>
           <div>
             <p className="eyebrow">Platform architecture</p>
-            <h2 id="platform-title">From on-chain trades to your research.</h2>
+            <h2 id="platform-title">From on-chain trades to your account.</h2>
           </div>
           <p className="section-description">
-            Server roles index trade events and market data into one store. A single API serves the
+            Server roles read trade events and market data into one store. A single API serves the
             web app, AI agents and the node fleet, where independent machines run simulations,
-            backtests and data ingest in parallel.
+            backtests and data ingest in parallel. Keys and signing live apart, in a vault.
           </p>
         </div>
 
-        <div className="architecture-diagram" data-reveal>
+        <div className="architecture-diagram glass" data-reveal>
           <ol className="architecture-layers" role="list" aria-label="System layers">
             {layers.map(({ title, summary, Icon, items }, index) => (
               <li
@@ -179,11 +156,8 @@ export function PlatformSection() {
                       Indexed chains
                     </p>
                     <ul className="architecture-chains" role="list" aria-label="Indexed chains">
-                      {chains.map(({ name, Icon: ChainIcon }) => (
-                        <li key={name} title={name}>
-                          <ChainIcon size={16} aria-hidden="true" />
-                          <span className="sr-only">{name}</span>
-                        </li>
+                      {chains.map((name) => (
+                        <li key={name}>{name}</li>
                       ))}
                     </ul>
                   </>
@@ -252,13 +226,12 @@ export function PlatformSection() {
 
         <div className="platform-notes" data-reveal>
           <p className="section-description">
-            The copy-trading role follows leader events as blocks arrive. Analytics builds trader
-            history from finalized events and schedules simulation tasks, which nodes replay against
-            your follower and portfolio rules. Results and progress reach the web app over GraphQL
-            subscriptions. The algo-trading role queues backtests, parameter searches and paper
-            sessions for the same fleet, and publishes one agreed candle series from the prices
-            nodes collect. Finished runs leave the database for a shared file archive and reopen
-            from it when someone looks at them again.
+            The data role turns raw events into monthly files of trade records, and nodes keep
+            checked copies of them. Analytics ranks traders and hands simulations to the fleet: a
+            short one runs whole on one node, a long one is split into parts across every free node
+            and assembled. The copy-trading role follows leader events as blocks arrive and sends
+            each copy to the paper venue or, when its owner has switched real money on, to the vault
+            to sign. A daily snapshot of the whole system goes to an archive node off the server.
           </p>
           <div className="platform-disclosures">
             <details className="disclosure">
@@ -275,8 +248,9 @@ export function PlatformSection() {
             <details className="disclosure">
               <summary>How the codebase stays legible</summary>
               <p>
-                The code is mapped into 13 domains, each with a dependency budget. Automated checks
-                fail a change that crosses a boundary it should not, and every change ships with a
+                The code is mapped into 7 zones and 25 domains, each with a dependency budget.
+                Automated checks fail a change that crosses a boundary it should not, changes to
+                money code must pass their own test suite, and every change ships with a
                 plain-words note on how the running system is different.
               </p>
             </details>

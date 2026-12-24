@@ -5,6 +5,7 @@ import { appUrl, docsUrl } from '../../config/public-site-urls';
 export const sectionLinks = [
   { href: '#product', label: 'Product' },
   { href: '#workflow', label: 'Copy trading' },
+  { href: '#live', label: 'Live capital' },
   { href: '#research', label: 'Algo trading' },
   { href: '#agents', label: 'AI agents' },
   { href: '#platform', label: 'Platform' },

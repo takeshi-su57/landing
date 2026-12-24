@@ -1,10 +1,10 @@
 import {
-  Bell,
   BookOpen,
   Bot,
   Check,
   ClipboardCheck,
   Lock,
+  MousePointerClick,
   ShieldCheck,
   Terminal,
   type LucideIcon,
@@ -14,17 +14,17 @@ import { useInView } from './motion';
 const pillars: { title: string; body: string; Icon: LucideIcon }[] = [
   {
     title: 'Same permissions as a person',
-    body: 'What a researcher can do in the UI, an agent can do through MCP when its token carries the permission. A test keeps every API operation mapped to a tool.',
+    body: 'What a researcher can do in the app, an agent can do through MCP when its token carries the permission. A token never exceeds the role of the account it acts as.',
     Icon: ShieldCheck,
   },
   {
     title: 'Own freely, ask for the rest',
-    body: 'Agents act at once on research they created. Changing anyone else’s work becomes a request that a person approves, and every call is audited.',
+    body: 'Agents act at once on research they created. Changing anyone else’s work becomes a request that a person approves.',
     Icon: Check,
   },
   {
     title: 'A hard boundary',
-    body: 'Live trading, wallets and funds, users, tokens and server administration have no tool at all. No token can reach them.',
+    body: 'No tool can trade live, move funds, manage users or administer servers. Publishing a setup to paper or to real money is a person’s decision.',
     Icon: Lock,
   },
   {
@@ -33,28 +33,26 @@ const pillars: { title: string; body: string; Icon: LucideIcon }[] = [
     Icon: BookOpen,
   },
   {
-    title: 'Verdicts that are checked',
-    body: 'Before a study closes, an automatic audit checks that the plan came before the results and the evidence holds. A changed verdict waits for a person to approve it.',
+    title: 'Verdicts a person approves',
+    body: 'An agent can only propose a verdict; it waits for a person. A clean-room session can repeat a study without seeing the earlier conclusions.',
     Icon: ClipboardCheck,
   },
   {
-    title: 'Research that runs on its own',
-    body: 'Start an unattended session with Claude or Codex, cap the model and effort it may use, watch and steer it in the app, and get progress in Telegram.',
-    Icon: Bell,
+    title: 'Beyond the API',
+    body: 'Teach a browser agent a workflow in a chat or by recording it, and it repeats the steps in a browser whose owner allowed control. A desktop app does the same outside the browser.',
+    Icon: MousePointerClick,
   },
 ];
 
 const transcript: { kind: 'call' | 'result' | 'note'; text: string }[] = [
-  { kind: 'call', text: 'search_knowledge  "reverse copy R² filter"' },
+  { kind: 'call', text: 'search_knowledge  "reverse copy leverage cap"' },
   { kind: 'result', text: '3 earlier studies · 1 open lead' },
-  { kind: 'call', text: 'get_selection_preflight  period=2025-Q1 venue=gains' },
-  { kind: 'result', text: '214 eligible traders · node caches ready' },
-  { kind: 'call', text: 'create_research  "Reverse copy, R² filter sweep"' },
+  { kind: 'call', text: 'validate_research_config  venues=gmx,gns period=2025-Q1' },
+  { kind: 'result', text: 'config valid · event coverage complete' },
+  { kind: 'call', text: 'create_research  "Reverse copy, leverage cap sweep"' },
   { kind: 'result', text: 'research queued · 16 simulations dispatched' },
-  {
-    kind: 'call',
-    text: 'write_knowledge_note  "R² sweep: plan and thresholds"',
-  },
+  { kind: 'call', text: 'evaluate_account_rules  variant=B copy_size=2%' },
+  { kind: 'result', text: 'account variant ready · max drawdown −4.1%' },
   { kind: 'note', text: 'propose_study_verdict → waiting for owner approval' },
 ];
 
@@ -71,8 +69,8 @@ export function AgentsSection() {
             <h2 id="agents-title">Your research team never sleeps.</h2>
             <p className="section-description">
               Connect any Model Context Protocol client as a researcher. Agents look up what earlier
-              studies found, check data coverage, launch researches and record what they learned,
-              with the same guardrails as a person on your team.
+              studies found, check data coverage, launch researches, compare account variants and
+              record what they learned, with the same guardrails as a person on your team.
             </p>
             <details className="disclosure disclosure-dark">
               <summary>Connection details</summary>

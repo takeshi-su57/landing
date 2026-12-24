@@ -6,20 +6,12 @@ const studySteps = [
     body: 'Combine signals, filters, exits and position sizing. Each saved version is immutable.',
   },
   {
-    title: 'Search the training window',
-    body: 'An Optuna search tries parameter combinations on training dates and keeps the best trade-offs.',
-  },
-  {
-    title: 'Validate once on unseen dates',
-    body: 'The frozen candidate runs against a baseline on dates no earlier study has used. Those dates are then marked as seen.',
-  },
-  {
-    title: 'Record the verdict and a review',
-    body: 'The verdict follows the thresholds stated at registration. A person or an MCP agent records why it advances or stops.',
+    title: 'Backtest on frozen data',
+    body: 'Run the version on a dataset that cannot change under it. The run keeps the checksum, the engine revision and the cost models it used.',
   },
   {
     title: 'Paper trade on Hyperliquid',
-    body: 'A passing candidate runs on live candles under its validated settings, with fills priced from the public order book.',
+    body: 'Run the same version on live BTC/USD candles, with fills priced from the public order book.',
   },
 ];
 
@@ -31,25 +23,14 @@ export function LabNotesSection() {
       <div className="shell research-grid">
         <div className="research-copy" data-reveal>
           <p className="eyebrow">Algo trading</p>
-          <h2 id="research-title">Validate a strategy before it trades.</h2>
+          <h2 id="research-title">Backtest a strategy before it trades.</h2>
           <p className="section-description">
-            Backtest on frozen BTC and BVIV datasets, search parameters on training data, and
-            validate the winner once on dates it has never seen. Each run records the strategy
-            version, dataset checksum, engine revision and cost models, so any equity curve can be
-            reopened and traced.
+            Backtest on a one-second BTC/USDT archive checked against the provider’s checksums, and
+            on BVIV volatility candles. Each run records the strategy version, dataset checksum,
+            engine revision and cost models, so any equity curve can be reopened and traced.
           </p>
-          <details className="disclosure">
-            <summary>How the verdict works</summary>
-            <p>
-              You state every threshold when you register a study. Missing data, too few trades or
-              dates that are not unseen make the result Inconclusive. Drawdown or liquidations above
-              your limit fail it, and so does a primary metric that misses your minimum or improves
-              too little on the benchmark. Walk-forward and robustness scores are reported as
-              diagnostics, not as pass criteria.
-            </p>
-          </details>
         </div>
-        <figure className="study" data-reveal>
+        <figure className="study glass" data-reveal>
           <figcaption>
             <h3>From strategy version to paper session</h3>
             <p>Every step is stored with the evidence behind it.</p>
@@ -73,17 +54,6 @@ export function LabNotesSection() {
               </li>
             ))}
           </ol>
-          <ul className="study-verdicts" role="list" aria-label="Possible verdicts">
-            <li>
-              <span className="score pass">Pass</span>
-            </li>
-            <li>
-              <span className="score fail">Fail</span>
-            </li>
-            <li>
-              <span className="score inconclusive">Inconclusive</span>
-            </li>
-          </ul>
           <p className="study-note">
             Paper trading only. Algo strategies send no orders and hold no venue credentials.
           </p>
