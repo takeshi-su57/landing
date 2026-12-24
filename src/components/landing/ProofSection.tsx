@@ -72,6 +72,7 @@ export function ProofSection() {
               className="stage-card glass"
               key={title}
               data-reveal
+              data-tilt="7"
               style={{ ['--delay' as string]: `${index * 90}ms` }}
             >
               <div className="stage-head">

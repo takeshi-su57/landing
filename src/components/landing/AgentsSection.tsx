@@ -87,6 +87,7 @@ export function AgentsSection() {
             className="terminal"
             data-running={terminalInView || undefined}
             data-reveal
+            data-tilt="4"
           >
             <div className="terminal-bar">
               <span className="terminal-dots" aria-hidden="true">
@@ -131,7 +132,7 @@ export function AgentsSection() {
 
         <ul className="pillars" role="list">
           {pillars.map(({ title, body, Icon }, index) => (
-            <li key={title} data-reveal style={{ ['--delay' as string]: `${index * 80}ms` }}>
+            <li key={title} data-reveal data-tilt="6" style={{ ['--delay' as string]: `${index * 80}ms` }}>
               <span className="icon-tile icon-tile-dark">
                 <Icon size={18} aria-hidden="true" />
               </span>

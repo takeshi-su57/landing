@@ -30,7 +30,7 @@ export function LabNotesSection() {
             engine revision and cost models, so any equity curve can be reopened and traced.
           </p>
         </div>
-        <figure className="study glass" data-reveal>
+        <figure className="study glass" data-reveal data-tilt="4">
           <figcaption>
             <h3>From strategy version to paper session</h3>
             <p>Every step is stored with the evidence behind it.</p>

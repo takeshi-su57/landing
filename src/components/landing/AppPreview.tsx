@@ -11,8 +11,11 @@ import {
   Workflow,
   type LucideIcon,
 } from 'lucide-react';
-import { useState } from 'react';
-import { StageStrip, type StageId } from './StageStrip';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
+import { motionAllowed } from './motion';
+import { FireScene } from './Scenery';
+import { StageStrip, stages, type StageId } from './StageStrip';
 
 /* A scaled-down copy of the app shell: a dark rail picks the product, a page
    column lists its pages. The stage strip turns the window from ice to fire,
@@ -190,18 +193,65 @@ function EquityChart({ view }: { view: StageView }) {
 
 export function AppPreview() {
   const [stage, setStage] = useState<StageId>('simulation');
+  const [touched, setTouched] = useState(false);
+  const figure = useRef<HTMLElement>(null);
   const view = views[stage];
   const live = stage === 'live';
 
+  /* The window is wiped from one world to the other: fire rises from the
+     bottom, ice comes down from the top. A plain change where the browser
+     has no view transitions, and for reduced motion. */
+  const show = useCallback((next: StageId) => {
+    const root = document.documentElement;
+    if (!motionAllowed() || typeof document.startViewTransition !== 'function') {
+      setStage(next);
+      return;
+    }
+    root.dataset.wipe = next === 'live' ? 'fire' : 'ice';
+    document.startViewTransition(() => flushSync(() => setStage(next)));
+  }, []);
+
+  /* Until someone picks a stage, the preview walks the three by itself while
+     it is on screen and the pointer is not on it. */
+  useEffect(() => {
+    const element = figure.current;
+    if (touched || !element || !motionAllowed() || typeof IntersectionObserver === 'undefined')
+      return;
+    let onScreen = false;
+    const observer = new IntersectionObserver(([entry]) => (onScreen = entry.isIntersecting), {
+      threshold: 0.5,
+    });
+    observer.observe(element);
+    const timer = window.setInterval(() => {
+      if (!onScreen || element.matches(':hover') || document.hidden) return;
+      const next = stages[(stages.findIndex(({ id }) => id === stage) + 1) % stages.length].id;
+      show(next);
+    }, 5200);
+    return () => {
+      observer.disconnect();
+      window.clearInterval(timer);
+    };
+  }, [stage, touched, show]);
+
+  const pick = (next: StageId) => {
+    setTouched(true);
+    show(next);
+  };
+
   return (
-    <figure className="app-preview hero-enter" data-stage={stage} aria-labelledby="preview-title">
+    <figure
+      ref={figure}
+      className="app-preview hero-enter"
+      data-stage={stage}
+      aria-labelledby="preview-title"
+    >
       <div className="preview-stages">
         <p className="preview-hint" id="preview-stages-label">
           One setup, three stages. Pick one:
         </p>
-        <StageStrip labelledBy="preview-stages-label" selected={stage} onSelect={setStage} />
+        <StageStrip labelledBy="preview-stages-label" selected={stage} onSelect={pick} />
       </div>
-      <div className={live ? 'app-window fire' : 'app-window'}>
+      <div className={live ? 'app-window fire' : 'app-window'} data-tilt="3">
         <div className="app-rail" aria-hidden="true">
           <img
             src={live ? '/brand/logo-fire.svg' : '/brand/logo-white.svg'}
@@ -233,7 +283,8 @@ export function AppPreview() {
             ))}
           </ul>
         </div>
-        <div className="app-main backdrop" aria-live="polite">
+        <div className="app-main backdrop" aria-live={touched ? 'polite' : 'off'}>
+          {live ? <FireScene count={8} /> : null}
           <div className="app-body">
             <div className="app-heading">
               <div>

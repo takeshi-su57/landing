@@ -4,6 +4,7 @@ import { appUrl } from '../../config/public-site-urls';
 import { AvntIcon, GmxIcon, GnsIcon } from '../icons/protocols';
 import type { SVGProps } from '../icons/types';
 import { AppPreview } from './AppPreview';
+import { IceScene } from './Scenery';
 
 const sources: { name: string; detail: string; Icon: ComponentType<SVGProps> }[] = [
   { name: 'Gains Network', detail: 'gTrade v6–v10', Icon: GnsIcon },
@@ -50,7 +51,7 @@ function SourceList({ hidden = false }: { hidden?: boolean }) {
 export function HeroSection() {
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <div className="scene scene-shards" aria-hidden="true" />
+      <IceScene />
       <div className="shell hero-inner">
         <div className="hero-copy">
           <p className="hero-badge hero-enter">

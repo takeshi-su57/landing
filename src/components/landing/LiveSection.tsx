@@ -7,6 +7,8 @@ import {
   Split,
   type LucideIcon,
 } from 'lucide-react';
+import { CountUp } from './motion';
+import { FireScene } from './Scenery';
 import { StageStrip } from './StageStrip';
 
 const guards: { title: string; body: string; Icon: LucideIcon }[] = [
@@ -60,7 +62,7 @@ const stageNotes = [
 export function LiveSection() {
   return (
     <section id="live" className="section live fire backdrop" aria-labelledby="live-title">
-      <div className="scene scene-flames" aria-hidden="true" />
+      <FireScene />
       <div className="shell">
         <div className="section-intro" data-reveal>
           <p className="eyebrow">Live capital</p>
@@ -88,7 +90,7 @@ export function LiveSection() {
         </div>
 
         <div className="live-grid">
-          <figure className="live-plan glass" data-reveal>
+          <figure className="live-plan glass" data-reveal data-tilt="5">
             <figcaption>
               <span>A real-money plan</span>
               <span className="chip">Illustrative data</span>
@@ -96,7 +98,9 @@ export function LiveSection() {
             <div className="live-plan-body well">
               <div className="money-at-work">
                 <p>Money at work</p>
-                <strong className="molten">$1,250</strong>
+                <strong className="molten">
+                  <CountUp value={1250} prefix="$" />
+                </strong>
                 <small>Real money held in open copies now</small>
               </div>
               <div className="heat-gauge" data-tone="live">
@@ -132,6 +136,7 @@ export function LiveSection() {
                 key={title}
                 className="glass"
                 data-reveal
+                data-tilt="6"
                 style={{ ['--delay' as string]: `${index * 70}ms` }}
               >
                 <span className="icon-tile">

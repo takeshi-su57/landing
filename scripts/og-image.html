@@ -1,0 +1,234 @@
+<!doctype html>
+<!--
+  Source of public/brand/og-image.png (1200 × 630), in the ice and fire look.
+  To render it again: serve the site (pnpm build && pnpm preview), open any
+  page of it in a headless browser at 1200 × 630, set this file as the page
+  content so /fonts, /patterns and /brand resolve, and screenshot it.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face {
+        font-family: 'Space Grotesk';
+        src: url('/fonts/space-grotesk.woff2') format('woff2');
+        font-weight: 300 700;
+      }
+      @font-face {
+        font-family: 'Geist';
+        src: url('/fonts/geist-latin.woff2') format('woff2');
+        font-weight: 400 700;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #f3f9f6;
+        color: #122e25;
+        font-family: 'Geist', sans-serif;
+      }
+      .ice,
+      .fire {
+        position: absolute;
+        inset: 0;
+      }
+      /* Ice: the frosted canvas with the line-art tile and a sheet of shards. */
+      .ice {
+        background:
+          radial-gradient(ellipse at 0% 0%, #ffffff 0, transparent 60%),
+          radial-gradient(ellipse at 8% 100%, #d7ede2 0, transparent 60%), #f3f9f6;
+      }
+      .ice::before,
+      .fire::before {
+        position: absolute;
+        inset: 0;
+        background-color: #087a50;
+        opacity: 0.09;
+        -webkit-mask: url('/patterns/trading-doodles.svg') 0 0 / 420px 420px repeat;
+        mask: url('/patterns/trading-doodles.svg') 0 0 / 420px 420px repeat;
+        content: '';
+      }
+      .ice::after {
+        position: absolute;
+        top: -90px;
+        left: 330px;
+        width: 560px;
+        height: 430px;
+        background: url('/patterns/ice-shards-top.svg') center / contain no-repeat;
+        content: '';
+      }
+      /* Fire: charcoal, heat from below and flames, behind a slanted edge. */
+      .fire {
+        background:
+          radial-gradient(ellipse at 78% 118%, rgb(255 106 0 / 0.75) 0, transparent 55%),
+          radial-gradient(ellipse at 100% 0%, rgb(160 30 0 / 0.35) 0, transparent 55%), #120705;
+        clip-path: polygon(70% 0, 100% 0, 100% 100%, 56% 100%);
+      }
+      .fire::before {
+        background-color: #ff9f1c;
+        opacity: 0.1;
+      }
+      .flames {
+        position: absolute;
+        right: -60px;
+        bottom: -30px;
+        left: 600px;
+        height: 250px;
+        background: url('/patterns/flames.svg') center bottom / 100% 100% no-repeat;
+        filter: blur(3px);
+        opacity: 0.8;
+      }
+      .edge {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, #ffd166, #ff6a00);
+        clip-path: polygon(70% 0, 70.45% 0, 56.45% 100%, 56% 100%);
+        filter: drop-shadow(0 0 12px #ff6a00);
+      }
+      .ember {
+        position: absolute;
+        border-radius: 50%;
+        background: #ffd166;
+        box-shadow:
+          0 0 8px 2px rgb(255 159 28 / 0.9),
+          0 0 18px 6px rgb(255 90 0 / 0.45);
+      }
+      .content {
+        position: absolute;
+        inset: 0;
+        padding: 56px 64px;
+      }
+      .logo {
+        height: 54px;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 56px;
+        padding: 7px 16px 7px 13px;
+        border: 1px solid #fff;
+        border-radius: 999px;
+        background: rgb(255 255 255 / 0.75);
+        box-shadow: 0 0 0 1px rgb(18 46 37 / 0.06);
+        color: #066341;
+        font-size: 19px;
+        font-weight: 550;
+      }
+      .badge i {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #0f9966;
+      }
+      h1 {
+        margin-top: 22px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 92px;
+        font-weight: 700;
+        letter-spacing: -0.045em;
+        line-height: 1;
+      }
+      h1 span {
+        display: block;
+        width: fit-content;
+        padding-bottom: 0.08em;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .ice-text {
+        background-image: linear-gradient(100deg, #066341 10%, #0f9966 55%, #22b07a 90%);
+      }
+      /* Ember deep enough to read on ice. */
+      .fire-text {
+        background-image: linear-gradient(100deg, #e25a0c, #c2410c 55%, #9a3412);
+      }
+      .strip {
+        position: absolute;
+        bottom: 56px;
+        left: 64px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .tile {
+        display: grid;
+        width: 256px;
+        padding: 14px 20px 15px;
+        border: 1px solid #fff;
+        border-radius: 16px;
+        background: linear-gradient(150deg, #ffffff, #eff8f4);
+        box-shadow:
+          inset 0 2px 0 #fff,
+          inset 0 -8px 14px rgb(120 200 166 / 0.16),
+          0 5px 0 #c9e6d8,
+          0 22px 28px -14px rgb(14 90 62 / 0.5);
+        color: #13201a;
+        line-height: 1.25;
+      }
+      .tile strong {
+        font-size: 25px;
+        font-weight: 600;
+      }
+      .tile small {
+        color: #4c5a52;
+        font-size: 18px;
+      }
+      .tile.live {
+        border-color: transparent;
+        background: linear-gradient(100deg, #ffd166, #ff9f1c 45%, #ff6a00);
+        box-shadow:
+          inset 0 1px 0 rgb(255 255 255 / 0.5),
+          0 5px 0 #b34700,
+          0 0 0 1px rgb(255 120 0 / 0.5),
+          0 16px 40px -8px rgb(255 90 0 / 0.7);
+        color: #2a0c00;
+      }
+      .tile.live small {
+        color: #4a1c00;
+      }
+      .arrow {
+        color: #647268;
+        font-size: 26px;
+      }
+      .arrow.hot {
+        color: #ffb347;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="ice"></div>
+    <div class="fire"></div>
+    <div class="flames"></div>
+    <div class="edge"></div>
+    <span class="ember" style="left: 905px; top: 300px; width: 7px; height: 7px"></span>
+    <span class="ember" style="left: 1010px; top: 190px; width: 5px; height: 5px"></span>
+    <span class="ember" style="left: 1098px; top: 330px; width: 8px; height: 8px"></span>
+    <span class="ember" style="left: 962px; top: 96px; width: 4px; height: 4px"></span>
+    <span class="ember" style="left: 1136px; top: 120px; width: 6px; height: 6px"></span>
+    <span class="ember" style="left: 846px; top: 420px; width: 5px; height: 5px"></span>
+    <div class="content">
+      <img class="logo" src="/brand/logo-horizontal.svg" alt="" />
+      <div>
+        <p class="badge"><i></i>Evidence before capital</p>
+      </div>
+      <h1>
+        <span class="ice-text">Prove it on ice.</span>
+        <span class="fire-text">Then let it trade.</span>
+      </h1>
+    </div>
+    <div class="strip">
+      <div class="tile"><strong>Simulation</strong><small>History, replayed</small></div>
+      <span class="arrow">›</span>
+      <div class="tile"><strong>Paper run</strong><small>Live prices, paper money</small></div>
+      <span class="arrow hot">›</span>
+      <div class="tile live"><strong>Live</strong><small>Real money, same rules</small></div>
+    </div>
+  </body>
+</html>
