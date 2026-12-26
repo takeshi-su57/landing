@@ -23,8 +23,8 @@ export function Footer() {
           </div>
         </div>
         <div className="footer-content">
-          <a className="brand" href="#top" aria-label="LuckyPlan home">
-            <img src="/brand/logo-horizontal-dark.svg" alt="" width="125" height="40" />
+          <a className="brand" href="#top" aria-label="LuckyPlans home">
+            <img src="/brand/logo-horizontal-dark.svg" alt="" width="144" height="40" />
           </a>
           <nav aria-label="Footer navigation">
             {sectionLinks.map(({ href, label }) => (
@@ -36,7 +36,7 @@ export function Footer() {
           </nav>
         </div>
         <p className="footer-legal">
-          LuckyPlan is research, simulation and paper-trading software. Its real-money copy engine
+          LuckyPlans is research, simulation and paper-trading software. Its real-money copy engine
           stays off until the owner of a deployment turns it on. Results are historical, simulated
           or on paper, are not investment advice, and do not predict future returns. Trading
           perpetual futures can lose all the money in an account.
