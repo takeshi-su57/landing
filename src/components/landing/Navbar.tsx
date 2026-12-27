@@ -4,6 +4,7 @@ import { appUrl, docsUrl } from '../../config/public-site-urls';
 import { nextTheme, themeLabels, useTheme } from './theme';
 
 export const sectionLinks = [
+  { href: '#pitch', label: 'Pitch' },
   { href: '#product', label: 'Product' },
   { href: '#workflow', label: 'Copy trading' },
   { href: '#live', label: 'Live capital' },

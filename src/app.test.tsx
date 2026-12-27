@@ -6,6 +6,7 @@ it('orders the sections and links every one from both navigations', () => {
   render(<App />);
 
   const main = screen.getByRole('main');
+  const pitch = within(main).getByRole('region', { name: /which traders would you have followed/i });
   const product = within(main).getByRole('region', { name: /four products/i });
   const workflow = within(main).getByRole('region', { name: /from a trader’s history/i });
   const live = within(main).getByRole('region', { name: /fire is earned on paper/i });
@@ -13,7 +14,7 @@ it('orders the sections and links every one from both navigations', () => {
   const agents = within(main).getByRole('region', { name: /research team never sleeps/i });
   const platform = within(main).getByRole('region', { name: /from on-chain trades/i });
 
-  const order = [product, workflow, live, research, agents, platform];
+  const order = [pitch, product, workflow, live, research, agents, platform];
   for (let index = 1; index < order.length; index += 1) {
     expect(
       order[index - 1].compareDocumentPosition(order[index]) & Node.DOCUMENT_POSITION_FOLLOWING,
@@ -21,6 +22,7 @@ it('orders the sections and links every one from both navigations', () => {
   }
 
   const targets: Record<string, HTMLElement> = {
+    Pitch: pitch,
     Product: product,
     'Copy trading': workflow,
     'Live capital': live,
@@ -181,4 +183,60 @@ it('cycles the theme between device, light and dark and keeps the choice', () =>
   expect(root).not.toHaveClass('dark');
   expect(window.localStorage.getItem('theme')).toBeNull();
   vi.unstubAllGlobals();
+});
+
+it('plays the pitch videos with captions and loads nothing before play', () => {
+  const play = vi
+    .spyOn(HTMLMediaElement.prototype, 'play')
+    .mockImplementation(function (this: HTMLMediaElement) {
+      fireEvent.play(this);
+      return Promise.resolve();
+    });
+  render(<App />);
+  const pitch = screen.getByRole('region', { name: /which traders would you have followed/i });
+  const film = () => pitch.querySelector('video') as HTMLVideoElement;
+
+  expect(within(screen.getByRole('main')).getByRole('link', { name: /watch the pitch/i })).toHaveAttribute(
+    'href',
+    '#pitch',
+  );
+  expect(film()).toHaveAttribute('preload', 'none');
+  expect(film()).toHaveAttribute('poster', '/pitch/pitch-90s.jpg');
+  expect(film()).not.toHaveAttribute('controls');
+  expect(film().querySelector('source')).toHaveAttribute('src', '/pitch/pitch-90s.mp4');
+  expect(film().querySelector('track')).toHaveAttribute('src', '/pitch/pitch-90s.vtt');
+  expect(film().querySelector('track')).toHaveAttribute('kind', 'captions');
+
+  fireEvent.click(within(pitch).getByRole('button', { name: /play the product pitch, 1 minute 30 seconds/i }));
+  expect(play).toHaveBeenCalledTimes(1);
+  expect(film()).toHaveAttribute('controls');
+  expect(within(pitch).queryByRole('button', { name: /^play the/i })).not.toBeInTheDocument();
+
+  const cuts = within(pitch).getByRole('group', { name: 'Choose a video' });
+  const [short, teaser, long] = within(cuts).getAllByRole('button');
+  expect(short).toHaveAttribute('aria-pressed', 'true');
+
+  fireEvent.click(long);
+  expect(long).toHaveAttribute('aria-pressed', 'true');
+  expect(short).toHaveAttribute('aria-pressed', 'false');
+  expect(teaser).toHaveAttribute('aria-pressed', 'false');
+  expect(film().querySelector('source')).toHaveAttribute('src', '/pitch/walkthrough-4min.mp4');
+  expect(film().querySelector('track')).toHaveAttribute('src', '/pitch/walkthrough-4min.vtt');
+  expect(play).toHaveBeenCalledTimes(2);
+  expect(within(pitch).getByRole('heading', { level: 3 })).toHaveTextContent('Research walkthrough');
+
+  expect(within(pitch).getByText(/use sample data/i)).toBeVisible();
+  play.mockRestore();
+});
+
+it('ships a film, a poster and captions for every pitch video', async () => {
+  const { existsSync, readFileSync } = await import('node:fs');
+  const { resolve } = await import('node:path');
+  const { pitchVideos } = await import('./components/landing/PitchSection');
+  for (const { id } of pitchVideos) {
+    for (const extension of ['mp4', 'jpg', 'vtt']) {
+      expect(existsSync(resolve(__dirname, `../public/pitch/${id}.${extension}`)), `${id}.${extension}`).toBe(true);
+    }
+    expect(readFileSync(resolve(__dirname, `../public/pitch/${id}.vtt`), 'utf8')).toMatch(/^WEBVTT\n/);
+  }
 });
