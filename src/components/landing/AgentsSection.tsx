@@ -76,7 +76,7 @@ export function AgentsSection() {
               <summary>Connection details</summary>
               <p>
                 Use a Streamable HTTP client and send an issued token as a Bearer credential. Each
-                token acts as one LuckyPlan account and never exceeds that account’s role.
+                token acts as one LuckyPlans account and never exceeds that account’s role.
               </p>
               <code>https://v0.api.luckyplans.xyz/mcp</code>
             </details>

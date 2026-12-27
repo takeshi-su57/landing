@@ -9,7 +9,7 @@ const stats = [
 
 export function StatsSection() {
   return (
-    <section className="stats" aria-label="LuckyPlan in numbers">
+    <section className="stats" aria-label="LuckyPlans in numbers">
       <div className="shell">
         <dl className="stats-grid glass">
           {stats.map(({ value, label, detail }, index) => (

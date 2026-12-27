@@ -40,13 +40,13 @@ export function Navbar() {
         Skip to content
       </a>
       <nav className="nav" aria-label="Main navigation">
-        <a className="brand" href="#top" aria-label="LuckyPlan home">
-          <img className="brand-light" src="/brand/logo-horizontal.svg" alt="" width="125" height="40" />
+        <a className="brand" href="#top" aria-label="LuckyPlans home">
+          <img className="brand-light" src="/brand/logo-horizontal.svg" alt="" width="144" height="40" />
           <img
             className="brand-dark"
             src="/brand/logo-horizontal-dark.svg"
             alt=""
-            width="125"
+            width="144"
             height="40"
           />
         </a>

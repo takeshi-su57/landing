@@ -1,6 +1,6 @@
 {
-  "name": "LuckyPlan",
-  "short_name": "LuckyPlan",
+  "name": "LuckyPlans",
+  "short_name": "LuckyPlans",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#101B17",
