@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, ChartCandlestick, Orbit, Sun, Waypoints } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, ChartCandlestick, Orbit, Play, Sun, Waypoints } from 'lucide-react';
 import type { ComponentType } from 'react';
 import { appUrl } from '../../config/public-site-urls';
 import { AvntIcon, GmxIcon, GnsIcon } from '../icons/protocols';
@@ -70,6 +70,9 @@ export function HeroSection() {
           <div className="actions hero-enter">
             <a className="button button-primary button-large" href={appUrl}>
               Open app <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+            <a className="button button-outline button-large" href="#pitch">
+              <Play size={15} aria-hidden="true" /> Watch the pitch
             </a>
             <a className="button button-outline button-large" href="#product">
               Explore the product <ArrowDown size={16} aria-hidden="true" />

@@ -5,6 +5,7 @@ import { LabNotesSection } from './components/landing/LabNotesSection';
 import { LiveSection } from './components/landing/LiveSection';
 import { usePointerDepth, useScrollReveal } from './components/landing/motion';
 import { Navbar } from './components/landing/Navbar';
+import { PitchSection } from './components/landing/PitchSection';
 import { PlatformSection } from './components/landing/PlatformSection';
 import { ProductSection } from './components/landing/ProductSection';
 import { ProofSection } from './components/landing/ProofSection';
@@ -19,6 +20,7 @@ export function App() {
       <Navbar />
       <main id="main-content" tabIndex={-1}>
         <HeroSection />
+        <PitchSection />
         <ProductSection />
         <ProofSection />
         <LiveSection />
