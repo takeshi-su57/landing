@@ -7,11 +7,11 @@ const studySteps = [
   },
   {
     title: 'Backtest on frozen data',
-    body: 'Run the version on a dataset that cannot change under it. The run keeps the checksum, the engine revision and the cost models it used.',
+    body: 'Run the version on a dataset that cannot change under it. The run records exactly which data and which engine it used.',
   },
   {
-    title: 'Paper trade on Hyperliquid',
-    body: 'Run the same version on live BTC/USD candles, with fills priced from the public order book.',
+    title: 'Paper trade on live data',
+    body: 'Run the same version on live market data, with simulated fills and no order sent.',
   },
 ];
 
@@ -25,9 +25,9 @@ export function LabNotesSection() {
           <p className="eyebrow">Algo trading</p>
           <h2 id="research-title">Backtest a strategy before it trades.</h2>
           <p className="section-description">
-            Backtest on a one-second BTC/USDT archive checked against the provider’s checksums, and
-            on BVIV volatility candles. Each run records the strategy version, dataset checksum,
-            engine revision and cost models, so any equity curve can be reopened and traced.
+            We backtest on high-resolution market data, checked before anything reads it. Each run
+            records the strategy version, the dataset and the engine revision it used, so any
+            equity curve can be reopened and traced.
           </p>
         </div>
         <figure className="study glass" data-reveal data-tilt="4">

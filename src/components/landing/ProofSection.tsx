@@ -1,11 +1,9 @@
 import {
-  ArrowRight,
   ChartNoAxesCombined,
   ScanSearch,
   SlidersHorizontal,
   Workflow,
 } from 'lucide-react';
-import { docsUrl } from '../../config/public-site-urls';
 
 const steps = [
   {
@@ -14,30 +12,30 @@ const steps = [
     Icon: ScanSearch,
     previewTitle: 'Layer 1 · Selection',
     previewRows: [
-      ['Venues', 'gTrade, GMX'],
+      ['Venues', 'One or several'],
       ['Chosen from', 'History before the window'],
-      ['Leaders a window', 'Top 20'],
+      ['Chosen again', 'Every window'],
     ],
   },
   {
     title: 'Pick the trades',
-    body: 'Mirror a leader or take the opposite side, and copy only the trades inside your ranges of collateral, size and leverage.',
+    body: 'Decide which of a leader’s trades are copied, by ranges such as size and leverage.',
     Icon: ChartNoAxesCombined,
     previewTitle: 'Layer 2 · Trades',
     previewRows: [
-      ['Direction', 'Reverse copy'],
-      ['Leader leverage', '1–25x'],
-      ['Leader collateral', '$500 and up'],
+      ['Direction', 'Mirror'],
+      ['Leverage', 'Inside a set range'],
+      ['Trade size', 'Above a set minimum'],
     ],
   },
   {
     title: 'Run one account',
-    body: 'Replay every copy as one account that shares its money across venues: copy size, exposure limits, and daily loss and drawdown stops.',
+    body: 'Replay every copy as one account that shares its money across venues, with a copy size, exposure limits and loss stops.',
     Icon: SlidersHorizontal,
     previewTitle: 'Layer 3 · Account',
     previewRows: [
       ['Starting money', '$10,000'],
-      ['Size of each copy', '2% of the account'],
+      ['Size of each copy', 'A fixed share'],
       ['Copies refused', '8'],
     ],
   },
@@ -47,9 +45,9 @@ const steps = [
     Icon: Workflow,
     previewTitle: 'Layer 4 · Platform',
     previewRows: [
-      ['Executes on', 'Hyperliquid'],
+      ['Pair', 'Must exist on the venue'],
       ['Leverage', 'Capped at market max'],
-      ['Smallest order', '$10'],
+      ['Smallest order', 'The venue’s minimum'],
     ],
   },
 ];
@@ -60,7 +58,7 @@ export function ProofSection() {
       <div className="shell">
         <div className="section-intro" data-reveal>
           <p className="eyebrow">Copy-trading research</p>
-          <h2 id="workflow-title">From a trader’s history to an account you could run.</h2>
+          <h2 id="workflow-title">From a trader’s history to an account we could run.</h2>
           <p className="section-description">
             Four layers of rules turn past positions into the result of one follower account.
             Nothing is assumed: each number links back to the trades behind it.
@@ -108,9 +106,6 @@ export function ProofSection() {
             steps through any of them, showing each copy or skip with the state of the account at
             that moment, and closes a position where the exchange would have liquidated it.
           </p>
-          <a className="text-link" href={`${docsUrl.replace(/\/$/, '')}/guides/create-simulation`}>
-            Read the simulation guide <ArrowRight size={16} aria-hidden="true" />
-          </a>
         </div>
       </div>
     </section>

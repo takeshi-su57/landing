@@ -14,32 +14,32 @@ import { StageStrip } from './StageStrip';
 const guards: { title: string; body: string; Icon: LucideIcon }[] = [
   {
     title: 'Paper has to pass first',
-    body: 'Before a setup can trade real money for a venue’s leaders, a paper window of that setup must have picked the same leaders, copied every simulated trade, and finished within 25% of the simulated result or 1% of the account.',
+    body: 'Before a setup can trade real money it has to run on paper and match its simulation within a fixed tolerance: the same leaders, the same trades and a result close to the simulated one.',
     Icon: ClipboardCheck,
   },
   {
     title: 'A max loss, checked on every order',
-    body: 'A real-money account cannot be published without a max loss. Open positions count as fully lost, and an order that would pass the limit is not sent.',
+    body: 'A real-money account cannot go live without a max loss, and an order that would pass the limit is not sent.',
     Icon: Gauge,
   },
   {
     title: 'The same rules at every stage',
-    body: 'The account rules that shaped the simulation follow the setup to paper and to live. A plan can watch them first, recording what they would have done, before it enforces them.',
+    body: 'The account rules that shaped the simulation follow the setup to paper and then to live, unchanged.',
     Icon: Scale,
   },
   {
-    title: 'Keys stay in a vault',
-    body: 'Wallet keys are encrypted inside a separate vault process, the only thing that signs. It builds each transaction itself and refuses one that does not match its rules.',
+    title: 'Keys kept apart',
+    body: 'Wallet keys live in a separate signer, the only thing that signs, and it refuses a transaction that breaks its rules.',
     Icon: KeyRound,
   },
   {
     title: 'Paper and real never mix',
-    body: 'Paper wallets sign only for virtual networks and real wallets only for real ones. Paper money is blue in the app, real money is ember, and neither ever wears the other’s colour.',
+    body: 'Paper money and real money never share a wallet. Paper is blue in the app, real money is ember, and neither ever wears the other’s colour.',
     Icon: Split,
   },
   {
     title: 'Off until someone turns it on',
-    body: 'Real-money trading is off by default, behind the owner’s switches, venue by venue. With the switch off, a new open is recorded and not sent; closes still go through.',
+    body: 'Real-money trading is off by default and stays off until the owner switches it on.',
     Icon: Power,
   },
 ];
@@ -47,15 +47,15 @@ const guards: { title: string; body: string; Icon: LucideIcon }[] = [
 const stageNotes = [
   {
     name: 'Simulation',
-    body: 'A node replays the leaders’ recorded trades under your four layers of rules. Nothing can be lost here.',
+    body: 'The leaders’ recorded trades are replayed under our four layers of rules. Nothing can be lost here.',
   },
   {
     name: 'Paper run',
-    body: 'The finished variant follows the same leaders as they trade, in one account of paper money. Orders fill on a paper twin of Hyperliquid at real prices, and each closed window is checked against a fresh simulation.',
+    body: 'The finished variant follows the same leaders as they trade, in one account of paper money at live prices. Each closed window is checked against a fresh simulation.',
   },
   {
     name: 'Live',
-    body: 'The same machinery with a real account and the owner’s own wallets. The whole app turns to fire while a live page is open, so real money is never mistaken for research.',
+    body: 'The same machinery with a real account and our own capital. The whole app turns to fire while a live page is open, so real money is never mistaken for research.',
   },
 ];
 
@@ -92,7 +92,7 @@ export function LiveSection() {
         <div className="live-grid">
           <figure className="live-plan glass" data-reveal data-tilt="5">
             <figcaption>
-              <span>A real-money plan</span>
+              <span>An example real-money plan</span>
               <span className="chip">Illustrative data</span>
             </figcaption>
             <div className="live-plan-body well">
@@ -124,7 +124,7 @@ export function LiveSection() {
                 </div>
                 <div>
                   <dt>Net P&amp;L</dt>
-                  <dd className="positive">+$41</dd>
+                  <dd className="negative">−$12</dd>
                 </div>
               </dl>
             </div>

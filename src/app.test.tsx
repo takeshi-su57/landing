@@ -7,11 +7,11 @@ it('orders the sections and links every one from both navigations', () => {
 
   const main = screen.getByRole('main');
   const pitch = within(main).getByRole('region', { name: /which traders would you have followed/i });
-  const product = within(main).getByRole('region', { name: /four products/i });
+  const product = within(main).getByRole('region', { name: /four workspaces/i });
   const workflow = within(main).getByRole('region', { name: /from a trader’s history/i });
   const live = within(main).getByRole('region', { name: /fire is earned on paper/i });
   const research = within(main).getByRole('region', { name: /backtest a strategy/i });
-  const agents = within(main).getByRole('region', { name: /research team never sleeps/i });
+  const agents = within(main).getByRole('region', { name: /research team that never sleeps/i });
   const platform = within(main).getByRole('region', { name: /from on-chain trades/i });
 
   const order = [pitch, product, workflow, live, research, agents, platform];
@@ -23,7 +23,7 @@ it('orders the sections and links every one from both navigations', () => {
 
   const targets: Record<string, HTMLElement> = {
     Pitch: pitch,
-    Product: product,
+    'The lab': product,
     'Copy trading': workflow,
     'Live capital': live,
     'Algo trading': research,
@@ -47,7 +47,7 @@ it('switches product areas with the tabs and the arrow keys', () => {
   const [copy, algo] = within(tabs).getAllByRole('tab');
 
   expect(copy).toHaveAttribute('aria-selected', 'true');
-  expect(screen.getByRole('tabpanel')).toHaveTextContent(/pick a trader/i);
+  expect(screen.getByRole('tabpanel')).toHaveTextContent(/choose traders/i);
 
   fireEvent.click(algo);
   expect(algo).toHaveAttribute('aria-selected', 'true');
@@ -63,11 +63,11 @@ it('switches product areas with the tabs and the arrow keys', () => {
   expect(copy).toHaveAttribute('aria-selected', 'true');
 });
 
-it('describes the current architecture', () => {
+it('outlines the platform without its internals', () => {
   render(<App />);
   const platform = screen.getByRole('region', { name: /from on-chain trades/i });
 
-  const chains = within(platform).getByRole('list', { name: 'Indexed chains' });
+  const chains = within(platform).getByRole('list', { name: 'Chains read' });
   expect(within(chains).getAllByRole('listitem').map((item) => item.textContent)).toEqual([
     'Arbitrum',
     'Base',
@@ -76,22 +76,42 @@ it('describes the current architecture', () => {
     'Solana',
   ]);
 
-  const layers = within(platform).getByRole('list', { name: 'System layers' });
+  const layers = within(platform).getByRole('list', { name: 'Platform layers' });
   expect(
     within(layers)
       .getAllByRole('heading', { level: 3 })
       .map((heading) => heading.textContent),
-  ).toEqual(['Sources', 'Server roles', 'API', 'Clients']);
+  ).toEqual(['Sources', 'Services', 'Controls', 'Workspace']);
 
-  const dataLayer = within(platform).getByRole('group', { name: 'Data layer' });
-  for (const store of ['Postgres', 'Redis', 'ClickHouse', 'Files']) {
-    expect(within(dataLayer).getByText(store)).toBeInTheDocument();
+  expect(within(layers).getByText('Signer')).toBeInTheDocument();
+  expect(within(layers).getByText(/only thing that signs/i)).toBeVisible();
+
+  const records = within(platform).getByRole('group', { name: 'Records' });
+  for (const record of ['Trade history', 'Market data', 'Results', 'Backups']) {
+    expect(within(records).getByText(record)).toBeInTheDocument();
   }
-  const fleet = within(platform).getByRole('group', { name: 'Node fleet' });
-  expect(within(fleet).getByText(/go controls/i)).toBeVisible();
+  const fleet = within(platform).getByRole('group', { name: 'Compute nodes' });
+  expect(within(fleet).getByText(/runs in parallel/i)).toBeVisible();
+  expect(within(platform).getByText(/restarts on its own/i)).toBeVisible();
+});
 
-  const summary = within(platform).getByText('How nodes share the load');
-  expect(summary.closest('details')).toBeInTheDocument();
+it('reads as a private lab: no expandable internals, no outside links but the sign-in', () => {
+  const { container } = render(<App />);
+
+  expect(container.querySelector('details')).toBeNull();
+  expect(container.querySelector('code')).toBeNull();
+  expect(container.textContent).not.toMatch(/https?:\/\//);
+
+  const outside = Array.from(container.querySelectorAll('a'))
+    .map((link) => link.getAttribute('href') ?? '')
+    .filter((href) => !href.startsWith('#') && !href.startsWith('/pitch/'));
+  expect(outside.length).toBeGreaterThan(0);
+  expect(new Set(outside)).toEqual(new Set(['https://app.luckyplans.xyz']));
+  for (const link of screen.getAllByRole('link', { name: /sign in/i })) {
+    expect(link).toHaveAttribute('href', 'https://app.luckyplans.xyz');
+  }
+  expect(screen.queryByRole('link', { name: /docs/i })).not.toBeInTheDocument();
+  expect(screen.getAllByText(/trades its own capital/i).length).toBeGreaterThan(0);
 });
 
 it('keeps the research and agent safety statements', () => {
@@ -101,9 +121,10 @@ it('keeps the research and agent safety statements', () => {
   expect(within(steps).getAllByRole('listitem')).toHaveLength(3);
   expect(within(research).getByText(/send no orders/i)).toBeVisible();
 
-  const agents = screen.getByRole('region', { name: /research team never sleeps/i });
-  expect(within(agents).getByText(/no tool can trade live/i)).toBeVisible();
-  expect(within(agents).getByText('https://v0.api.luckyplans.xyz/mcp')).toBeInTheDocument();
+  const agents = screen.getByRole('region', { name: /research team that never sleeps/i });
+  expect(within(agents).getByText(/no agent can trade live/i)).toBeVisible();
+  expect(within(agents).getByText(/waiting for a person to approve/i)).toBeInTheDocument();
+  expect(within(agents).getByText('Illustrative')).toBeVisible();
 });
 
 it('opens and closes the mobile menu', () => {
@@ -139,6 +160,9 @@ it('turns the preview from ice to fire only on the live stage', () => {
   expect(appWindow).toHaveClass('fire');
   expect(within(preview).getByText('Live capital')).toBeVisible();
   expect(within(preview).getByText('Money at work')).toBeVisible();
+  // The example does not show a profit at every stage.
+  expect(within(preview).getByText('−$12')).toHaveClass('negative');
+  expect(within(preview).getByText('Illustrative data')).toBeVisible();
 });
 
 it('says that live capital is gated and off by default', () => {
@@ -156,6 +180,8 @@ it('says that live capital is gated and off by default', () => {
   const guards = within(live).getByRole('list', { name: 'How live capital is guarded' });
   expect(within(guards).getAllByRole('listitem')).toHaveLength(6);
   expect(within(guards).getByText(/off by default/i)).toBeVisible();
+  expect(within(guards).getByText(/match its simulation within a fixed tolerance/i)).toBeVisible();
+  expect(within(live).getByText('Illustrative data')).toBeVisible();
   expect(within(live).getByText(/does not show that a strategy\s+makes money/i)).toBeVisible();
   expect(screen.getByText(/can lose all the money/i)).toBeVisible();
 });

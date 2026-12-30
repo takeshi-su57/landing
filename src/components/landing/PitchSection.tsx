@@ -139,8 +139,8 @@ export function PitchSection() {
         <p className="pitch-note" data-reveal>
           The product screens in these videos use sample data. The 151 studies registered as of
           December 22, 2026 include stopped studies and rejected ideas: the count measures research
-          activity, not results. Automated execution is a future goal, subject to validation and
-          human review.
+          activity, not results. The walkthrough names three of the six venues we follow. Automated
+          execution is a future goal, subject to validation and human review.
         </p>
       </div>
     </section>

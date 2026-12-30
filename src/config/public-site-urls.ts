@@ -1,2 +1,2 @@
-export const appUrl = import.meta.env.VITE_APP_URL ?? '/login';
-export const docsUrl = import.meta.env.VITE_DOCS_URL ?? '/docs';
+/* The app is for people who already have access: the page links to its sign-in. */
+export const appUrl = import.meta.env.VITE_APP_URL ?? 'https://app.luckyplans.xyz';

@@ -1,11 +1,11 @@
 import { ArrowUpRight, Menu, Monitor, Moon, Sun, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { appUrl, docsUrl } from '../../config/public-site-urls';
+import { appUrl } from '../../config/public-site-urls';
 import { nextTheme, themeLabels, useTheme } from './theme';
 
 export const sectionLinks = [
   { href: '#pitch', label: 'Pitch' },
-  { href: '#product', label: 'Product' },
+  { href: '#product', label: 'The lab' },
   { href: '#workflow', label: 'Copy trading' },
   { href: '#live', label: 'Live capital' },
   { href: '#research', label: 'Algo trading' },
@@ -57,13 +57,10 @@ export function Navbar() {
               {label}
             </a>
           ))}
-          <a href={docsUrl} onClick={close}>
-            Docs
-          </a>
         </div>
         <div className="nav-end">
           <a className="button button-primary nav-cta" href={appUrl}>
-            Open app <ArrowUpRight size={16} aria-hidden="true" />
+            Sign in <ArrowUpRight size={16} aria-hidden="true" />
           </a>
           <button
             type="button"
