@@ -1,10 +1,10 @@
 import {
   Activity,
-  AppWindow,
   BookOpen,
   Bot,
   ChartColumn,
   Check,
+  ClipboardCheck,
   Cpu,
   Database,
   GitBranch,
@@ -41,12 +41,12 @@ const areas: Area[] = [
     id: 'copy',
     tab: 'Copy Trading',
     Icon: Trophy,
-    title: 'Pick a trader with the evidence in front of you.',
+    title: 'Choose traders with the evidence in front of us.',
     body: 'Leaderboards rank traders only on what was known before each window, so a ranking never leans on the future. A research replays following them as one account, and the trading desk runs the winning setup on paper and then live.',
     points: [
-      'Mirror a trader or take the opposite side',
+      'Follow one trader or a ranked group',
       'Change the account rules and see the same trades again as a new variant',
-      'Publish a finished variant to a paper run from the research page',
+      'Send a finished variant to a paper run from the research page',
     ],
     modules: [
       { label: 'Leaderboards', Icon: Trophy },
@@ -57,10 +57,10 @@ const areas: Area[] = [
     visual: {
       caption: 'Research variants',
       rows: [
-        ['Root', 'Reverse copy, 4 venues'],
+        ['Root', 'Copy plan, 2 venues'],
         ['Account variants', '6 compared'],
-        ['Best net P&L', '+$1,240', 'positive'],
-        ['Published', 'Paper run, day 12'],
+        ['Passed the review', '2 of 6'],
+        ['Next stage', 'Paper run, day 12'],
       ],
     },
   },
@@ -73,7 +73,7 @@ const areas: Area[] = [
     points: [
       'Every saved strategy version is immutable',
       'Every run records its dataset checksum and engine revision',
-      'Paper sessions on Hyperliquid BTC/USD, with fills priced from the order book',
+      'Paper sessions on live market data, with no order sent',
     ],
     modules: [
       { label: 'Strategies', Icon: GitBranch },
@@ -84,8 +84,8 @@ const areas: Area[] = [
     visual: {
       caption: 'Backtest run',
       rows: [
-        ['Strategy', 'trend-breakout v7'],
-        ['Dataset', 'BTC/USDT 1s, frozen'],
+        ['Strategy', 'Example strategy, version 3'],
+        ['Dataset', 'Market data, frozen'],
         ['Engine revision', 'Recorded'],
         ['Orders sent', 'None', 'positive'],
       ],
@@ -95,26 +95,26 @@ const areas: Area[] = [
     id: 'infra',
     tab: 'Infra',
     Icon: Cpu,
-    title: 'The machinery underneath, in plain view.',
-    body: 'Event data, market data, the node fleet and the archive each have their own page. Everything is collected once, checked, and kept as files that every chart, replay and backtest reads.',
+    title: 'The machinery underneath, checked every day.',
+    body: 'Trade history, market data, the compute nodes and the backups each have their own page. Everything is collected once, checked, and reused by every chart, replay and backtest.',
     points: [
-      'Trade records kept as monthly Parquet files, with checked copies on the nodes',
-      'A daily off-server archive, tested each week by rebuilding the database from it',
-      'One-button upgrades that return to the last release if the new one is unhealthy',
+      'Trade history verified before anything reads it',
+      'Backups kept off the main server and tested by restoring them',
+      'Upgrades that return to the last release if the new one is unhealthy',
     ],
     modules: [
-      { label: 'Event data', Icon: Database },
-      { label: 'Nodes', Icon: Cpu },
-      { label: 'Archive', Icon: HardDrive },
-      { label: 'Nervous system', Icon: Activity },
+      { label: 'Trade history', Icon: Database },
+      { label: 'Compute nodes', Icon: Cpu },
+      { label: 'Backups', Icon: HardDrive },
+      { label: 'Monitoring', Icon: Activity },
     ],
     visual: {
-      caption: 'Event data · GMX',
+      caption: 'Trade history · GMX',
       rows: [
-        ['Format', 'Parquet, one file a month'],
+        ['Coverage', 'Complete', 'positive'],
         ['Copies on nodes', 'Verified', 'positive'],
-        ['Off-server archive', 'Daily'],
-        ['Restore drill', 'Weekly'],
+        ['Off-server backup', 'Up to date'],
+        ['Restore test', 'Passed'],
       ],
     },
   },
@@ -122,23 +122,23 @@ const areas: Area[] = [
     id: 'agents',
     tab: 'AI Agents',
     Icon: Bot,
-    title: 'Let an agent do the legwork, inside guardrails you set.',
-    body: 'Connect Claude, Codex or any MCP client as a researcher. Agents design and run studies through the same permissions as a person, and anything that touches someone else’s work waits for your approval.',
+    title: 'Agents do the legwork, inside guardrails we set.',
+    body: 'AI research agents design and run studies with the same permissions as a researcher, and anything that touches someone else’s work waits for a person’s approval.',
     points: [
-      'Scoped tokens tied to an account and its role',
-      'You set the highest model and effort each agent may use',
-      'Browser agents learn a workflow from a chat or a recording',
+      'Access tied to one account and its role',
+      'A cap on the model and effort each agent may use',
+      'No agent can trade or move money',
     ],
     modules: [
-      { label: 'Research agent', Icon: Terminal },
+      { label: 'Research agents', Icon: Terminal },
       { label: 'Knowledge', Icon: BookOpen },
-      { label: 'MCP access', Icon: ShieldCheck },
-      { label: 'Browser agents', Icon: AppWindow },
+      { label: 'Access control', Icon: ShieldCheck },
+      { label: 'Approvals', Icon: ClipboardCheck },
     ],
     visual: {
       caption: 'Agent activity',
       rows: [
-        ['Token scope', 'research:create'],
+        ['Access', 'Research only'],
         ['Runs started today', '6'],
         ['Waiting on approval', '1'],
         ['Live trading tools', 'None', 'positive'],
@@ -174,12 +174,11 @@ export function ProductSection() {
     <section id="product" className="section product" aria-labelledby="product-title">
       <div className="shell">
         <div className="section-intro" data-reveal>
-          <p className="eyebrow">The product</p>
-          <h2 id="product-title">Four products. One way of proving an idea.</h2>
+          <p className="eyebrow">The lab</p>
+          <h2 id="product-title">Four workspaces. One way of proving an idea.</h2>
           <p className="section-description">
-            The same product rail you see in the app: Copy Trading, Algo Trading, the Infra they run
-            on, and the AI Agents that work across all three. Each one keeps the evidence behind
-            every result.
+            The lab works in four places: Copy Trading, Algo Trading, the Infra they run on, and the
+            AI Agents that work across all three. Each one keeps the evidence behind every result.
           </p>
         </div>
 

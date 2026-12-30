@@ -643,76 +643,6 @@
   background: var(--brand-500);
 }
 
-.disclosure {
-  margin-top: 1.25rem;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.disclosure summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  width: fit-content;
-  color: var(--brand);
-  cursor: pointer;
-  font-weight: 600;
-  list-style: none;
-}
-
-.disclosure summary::-webkit-details-marker {
-  display: none;
-}
-
-.disclosure summary::before {
-  display: inline-block;
-  width: 0.45rem;
-  height: 0.45rem;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: rotate(-45deg);
-  transition: transform 0.2s var(--ease);
-  content: '';
-}
-
-.disclosure[open] summary::before {
-  transform: rotate(45deg);
-}
-
-.disclosure p {
-  max-width: 56ch;
-  margin-top: 0.6rem;
-  line-height: 1.65;
-}
-
-.disclosure code {
-  display: inline-block;
-  max-width: 100%;
-  margin-top: 0.75rem;
-  padding: 0.4rem 0.6rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--surface-3);
-  color: var(--brand-700);
-  font-family: var(--font-mono);
-  font-size: 0.82em;
-  overflow-wrap: anywhere;
-}
-
-.disclosure-dark {
-  color: var(--night-muted);
-}
-
-.disclosure-dark summary {
-  color: var(--mint);
-}
-
-.disclosure-dark code {
-  border-color: var(--night-line);
-  background: var(--night-2);
-  color: var(--mint);
-}
-
 /* Depth from the pointer (motion.tsx, usePointerDepth): the element leans
    towards the pointer and a light follows it across the surface. The lean
    uses `rotate`, so it adds to a transform instead of replacing it. */
@@ -2783,8 +2713,7 @@ button.stage-tile[aria-pressed='true']:not(.stage-tile-live) {
 
 /* ---------- Platform ---------- */
 
-.platform-intro,
-.platform-notes {
+.platform-intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 1rem clamp(2rem, 5vw, 4.5rem);
@@ -2794,20 +2723,8 @@ button.stage-tile[aria-pressed='true']:not(.stage-tile-live) {
   align-items: end;
 }
 
-.platform-intro .section-description,
-.platform-notes .section-description,
-.platform-notes .disclosure {
+.platform-intro .section-description {
   margin-top: 0;
-}
-
-.platform-notes .section-description {
-  font-size: 0.95rem;
-}
-
-.platform-disclosures {
-  display: grid;
-  align-content: start;
-  gap: 0.75rem;
 }
 
 .architecture-diagram {
@@ -3665,7 +3582,6 @@ button.stage-tile[aria-pressed='true']:not(.stage-tile-live) {
 @media (max-width: 47rem) {
   .tab-panel,
   .platform-intro,
-  .platform-notes,
   .architecture-layers,
   .architecture-foundation,
   .architecture-foundation .architecture-items,

@@ -7,9 +7,9 @@ import { AppPreview } from './AppPreview';
 import { IceScene } from './Scenery';
 
 const sources: { name: string; detail: string; Icon: ComponentType<SVGProps> }[] = [
-  { name: 'Gains Network', detail: 'gTrade v6–v10', Icon: GnsIcon },
-  { name: 'GMX', detail: 'v1 and v2', Icon: GmxIcon },
-  { name: 'Avantis', detail: 'v1 and v2', Icon: AvntIcon },
+  { name: 'Gains Network', detail: 'gTrade', Icon: GnsIcon },
+  { name: 'GMX', detail: 'Perpetuals', Icon: GmxIcon },
+  { name: 'Avantis', detail: 'Perpetuals', Icon: AvntIcon },
   {
     name: 'Jupiter Perps',
     detail: 'On Solana',
@@ -17,17 +17,17 @@ const sources: { name: string; detail: string; Icon: ComponentType<SVGProps> }[]
   },
   {
     name: 'GMTrade',
-    detail: 'GMX v2 on Solana',
+    detail: 'On Solana',
     Icon: (props: SVGProps) => <Waypoints {...props} />,
   },
   {
     name: 'Hyperliquid',
-    detail: 'Leaders and paper fills',
+    detail: 'Traders and prices',
     Icon: (props: SVGProps) => <ChartCandlestick {...props} />,
   },
   {
     name: 'Binance',
-    detail: '1-second archive',
+    detail: 'Market data',
     Icon: (props: SVGProps) => <Sun {...props} />,
   },
 ];
@@ -63,19 +63,20 @@ export function HeroSection() {
             <span className="fire-text">Then let it trade.</span>
           </h1>
           <p className="hero-description hero-enter">
-            Find traders on perpetual exchanges, replay their history as one account under your own
-            rules, then run the same setup on paper against live prices. Real money is the last
-            step, and only a setup that held up on paper can take it.
+            LuckyPlans is a private lab that trades its own capital. We find traders on perpetual
+            exchanges, replay their history as one account under our own rules, then run the same
+            setup on paper against live prices. Real money is the last step, and only a setup that
+            held up on paper can take it.
           </p>
           <div className="actions hero-enter">
             <a className="button button-primary button-large" href={appUrl}>
-              Open app <ArrowUpRight size={17} aria-hidden="true" />
+              Sign in <ArrowUpRight size={17} aria-hidden="true" />
             </a>
             <a className="button button-outline button-large" href="#pitch">
               <Play size={15} aria-hidden="true" /> Watch the pitch
             </a>
             <a className="button button-outline button-large" href="#product">
-              Explore the product <ArrowDown size={16} aria-hidden="true" />
+              See how it works <ArrowDown size={16} aria-hidden="true" />
             </a>
           </div>
         </div>

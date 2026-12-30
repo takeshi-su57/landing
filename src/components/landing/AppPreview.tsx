@@ -58,16 +58,16 @@ interface StageView {
 }
 
 const rules: [string, string][] = [
-  ['Direction', 'Reverse copy'],
-  ['Size of each copy', '2% of the account'],
-  ['Open at once', 'Up to 5 positions'],
+  ['Direction', 'Mirror'],
+  ['Size of each copy', 'A fixed share'],
+  ['Open at once', 'A set limit'],
   ['Max loss', '$1,500'],
 ];
 
 const views: Record<StageId, StageView> = {
   simulation: {
     page: 'Researches',
-    title: 'Reverse copy, variant B',
+    title: 'Copy plan, variant B',
     subtitle: 'Oct 1–30 · replayed as one account · after modeled fees',
     badge: { label: 'Completed', className: 'chip chip-success' },
     metrics: [
@@ -91,7 +91,7 @@ const views: Record<StageId, StageView> = {
   },
   paper: {
     page: 'Trading desk',
-    title: 'Reverse copy, variant B',
+    title: 'Copy plan, variant B',
     subtitle: 'Paper run · day 12 · live prices, paper money',
     badge: { label: 'Paper', className: 'chip chip-paper' },
     metrics: [
@@ -110,11 +110,11 @@ const views: Record<StageId, StageView> = {
   },
   live: {
     page: 'Trading desk',
-    title: 'Reverse copy, variant B',
+    title: 'Copy plan, variant B',
     subtitle: 'Real money · day 6 · the same rules as on paper',
     badge: { label: 'Live capital', className: 'chip chip-live' },
     metrics: [
-      { label: 'Net P&L', value: '+$41', tone: 'positive' },
+      { label: 'Net P&L', value: '−$12', tone: 'negative' },
       { label: 'Money at work', value: '$1,250', tone: 'molten' },
       { label: 'Open copies', value: '2' },
       { label: 'Copies', value: '9' },
@@ -122,8 +122,8 @@ const views: Record<StageId, StageView> = {
     chartTitle: 'Account equity',
     legend: ['Live', 'Paper run'],
     axis: [100, -50],
-    primary: [0, 9, -6, 12, 28, 19, 41],
-    secondary: [0, 11, 4, 17, 24, 30, 38],
+    primary: [0, 9, -6, 12, 4, -18, -12],
+    secondary: [0, 11, 4, 17, 9, -10, -6],
     dates: ['Day 1', 'Day 2', 'Day 4', 'Day 6'],
     heat: { label: 'Max loss used', used: 22, detail: '$330 of $1,500 lost or at risk' },
   },

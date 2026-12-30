@@ -3,8 +3,8 @@ import {
   Bot,
   Check,
   ClipboardCheck,
+  Eye,
   Lock,
-  MousePointerClick,
   ShieldCheck,
   Terminal,
   type LucideIcon,
@@ -14,7 +14,7 @@ import { useInView } from './motion';
 const pillars: { title: string; body: string; Icon: LucideIcon }[] = [
   {
     title: 'Same permissions as a person',
-    body: 'What a researcher can do in the app, an agent can do through MCP when its token carries the permission. A token never exceeds the role of the account it acts as.',
+    body: 'An agent can do only what the researcher it acts for is allowed to do. Its access never exceeds that person’s role.',
     Icon: ShieldCheck,
   },
   {
@@ -24,7 +24,7 @@ const pillars: { title: string; body: string; Icon: LucideIcon }[] = [
   },
   {
     title: 'A hard boundary',
-    body: 'No tool can trade live, move funds, manage users or administer servers. Publishing a setup to paper or to real money is a person’s decision.',
+    body: 'No agent can trade live, move funds, manage users or administer servers. Putting a setup on paper or on real money is a person’s decision.',
     Icon: Lock,
   },
   {
@@ -34,26 +34,26 @@ const pillars: { title: string; body: string; Icon: LucideIcon }[] = [
   },
   {
     title: 'Verdicts a person approves',
-    body: 'An agent can only propose a verdict; it waits for a person. A clean-room session can repeat a study without seeing the earlier conclusions.',
+    body: 'An agent can only propose a verdict; it waits for a person. A study can be repeated blind, without sight of the earlier conclusions.',
     Icon: ClipboardCheck,
   },
   {
-    title: 'Beyond the API',
-    body: 'Teach a browser agent a workflow in a chat or by recording it, and it repeats the steps in a browser whose owner allowed control. A desktop app does the same outside the browser.',
-    Icon: MousePointerClick,
+    title: 'Watched and steered',
+    body: 'A researcher can watch an agent session as it runs and steer it, and caps the model and effort each agent may use.',
+    Icon: Eye,
   },
 ];
 
 const transcript: { kind: 'call' | 'result' | 'note'; text: string }[] = [
-  { kind: 'call', text: 'search_knowledge  "reverse copy leverage cap"' },
+  { kind: 'call', text: 'Search earlier studies: “ranking window length”' },
   { kind: 'result', text: '3 earlier studies · 1 open lead' },
-  { kind: 'call', text: 'validate_research_config  venues=gmx,gns period=2025-Q1' },
-  { kind: 'result', text: 'config valid · event coverage complete' },
-  { kind: 'call', text: 'create_research  "Reverse copy, leverage cap sweep"' },
-  { kind: 'result', text: 'research queued · 16 simulations dispatched' },
-  { kind: 'call', text: 'evaluate_account_rules  variant=B copy_size=2%' },
-  { kind: 'result', text: 'account variant ready · max drawdown −4.1%' },
-  { kind: 'note', text: 'propose_study_verdict → waiting for owner approval' },
+  { kind: 'call', text: 'Check data coverage for the study period' },
+  { kind: 'result', text: 'coverage complete' },
+  { kind: 'call', text: 'Launch study: two ranking windows, same dates' },
+  { kind: 'result', text: 'study queued · simulations started' },
+  { kind: 'call', text: 'Compare account variants A and B' },
+  { kind: 'result', text: 'both variants replayed · comparison ready' },
+  { kind: 'note', text: 'Verdict proposed → waiting for a person to approve' },
 ];
 
 export function AgentsSection() {
@@ -66,20 +66,12 @@ export function AgentsSection() {
         <div className="agents-grid">
           <div className="agents-copy" data-reveal>
             <p className="eyebrow eyebrow-mint">AI agents</p>
-            <h2 id="agents-title">Your research team never sleeps.</h2>
+            <h2 id="agents-title">A research team that never sleeps.</h2>
             <p className="section-description">
-              Connect any Model Context Protocol client as a researcher. Agents look up what earlier
-              studies found, check data coverage, launch researches, compare account variants and
-              record what they learned, with the same guardrails as a person on your team.
+              AI research agents work alongside our researchers. They look up what earlier studies
+              found, check data coverage, launch studies, compare account variants and record what
+              they learned, inside the same guardrails as a person on the team.
             </p>
-            <details className="disclosure disclosure-dark">
-              <summary>Connection details</summary>
-              <p>
-                Use a Streamable HTTP client and send an issued token as a Bearer credential. Each
-                token acts as one LuckyPlans account and never exceeds that account’s role.
-              </p>
-              <code>https://v0.api.luckyplans.xyz/mcp</code>
-            </details>
           </div>
 
           <div

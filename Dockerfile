@@ -7,10 +7,8 @@ COPY package.json pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY . .
 
-ARG VITE_APP_URL=/login
-ARG VITE_DOCS_URL=/docs
+ARG VITE_APP_URL=https://app.luckyplans.xyz
 ENV VITE_APP_URL=${VITE_APP_URL}
-ENV VITE_DOCS_URL=${VITE_DOCS_URL}
 RUN pnpm build
 
 FROM nginxinc/nginx-unprivileged:1.27-alpine AS runner
